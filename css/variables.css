@@ -1,0 +1,43 @@
+/*Colors, Fonts, and Spacing CSS*/
+:root {
+  --color-primary: #faf8f3;
+  --color-secondary: #0d1f39;
+  --color-success: #28a745;
+  --color-danger: #dc3545;
+  --color-warning: #ffc107;
+  --color-hover: #d9c5a1; /* change to #e7d58f is you want darker */
+  --color-light: #f8f9fa;
+  --color-dark: #343a40;
+
+  --font-family-heading: "Cormorant", sans-serif;
+  --font-family-script: "Great Vibes", cursive;
+  --font-family-text: "Jost", sans-serif;
+
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+}
+
+/*
+.cormorant-<uniquifier> {
+  font-family: "Cormorant", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.great-vibes-regular {
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+.jost-<uniquifier> {
+  font-family: "Jost", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}*/

@@ -1,0 +1,34 @@
+/* Browser Preview Reset CSS */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth; /* menu links glide to sections instead of jumping */
+}
+
+body {
+  line-height: 1.6; /* makes paragraphs easier to read */
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit; /* forms use your site's font instead of the browser's default */
+}
+
+a {
+  text-decoration: none;
+}
+
+img,
+picture,
+svg {
+  max-width: 100%;
+  display: block;
+}

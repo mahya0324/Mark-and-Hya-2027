@@ -1,0 +1,55 @@
+/* Body, Headings, links, and Buttons */
+body {
+  font-family: var(--font-family-primary);
+  line-height: 1.6;
+  color: var(--color-secondary);
+  background-color: var(--color-primary);
+  font-family: var(--font-family-text);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-family-heading);
+  font-weight: bold;
+}
+
+.script-font {
+  font-family: var(--font-family-script);
+  font-weight: normal;
+  font-style: normal;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+a:hover {
+  color: var(--color-hover);
+  text-decoration: underline;
+}
+
+.btn-dark {
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+  border: solid 1px var(--color-primary);
+  padding: var(--spacing-sm) var(--spacing-md);
+  cursor: pointer;
+}
+
+.btn-dark:hover {
+  background-color: var(--color-hover);
+  color: var(--color-secondary);
+}
+.btn-light {
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  border: solid 1px var(--color-secondary);
+  padding: var(--spacing-sm) var(--spacing-md);
+  cursor: pointer;
+}
+
+.btn-light:hover {
+  background-color: var(--color-hover);
+  color: var(--color-secondary);
+}
