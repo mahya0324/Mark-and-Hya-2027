@@ -1,0 +1,11 @@
+/* MEDIA QUERIES */
+@media (max-width: 768px) {
+  .hero {
+    height: 70vh;
+    padding: var(--spacing-md);
+  }
+
+  .container {
+    padding: 0;
+  }
+}

@@ -2,8 +2,8 @@
 body {
   font-family: var(--font-family-primary);
   line-height: 1.6;
-  color: var(--color-secondary);
-  background-color: var(--color-primary);
+  color: var(--color-primary);
+  background-color: var(--color-secondary);
   font-family: var(--font-family-text);
 }
 
