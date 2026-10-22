@@ -1,11 +1,24 @@
-/* MEDIA QUERIES */
-@media (max-width: 768px) {
-  .hero {
-    height: 70vh;
-    padding: var(--spacing-md);
-  }
+/* Breakpoint
+MEDIA QUERIES */
 
-  .container {
-    padding: 0;
+/* BREAKPOINTS (reference only, CSS can't use variables in media queries)
+   medium: 40em  (640px)
+   large:  64em  (1024px)
+   xlarge: 87.5em (1400px)
+*/
+
+/* Visibility */
+
+/* Hidden below 64em (mobile + tablet) */
+@media (max-width: 63.9375em) {
+  .hide-for-mobile {
+    display: none;
+  }
+}
+
+/* Hidden at 64em and above (desktop) */
+@media (min-width: 64em) {
+  .hide-for-desktop {
+    display: none;
   }
 }

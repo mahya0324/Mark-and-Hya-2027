@@ -2,16 +2,25 @@
 :root {
   --color-primary: #faf8f3;
   --color-secondary: #0d1f39;
+  --color-third: #777777;
   --color-success: #28a745;
   --color-danger: #dc3545;
   --color-warning: #ffc107;
-  --color-hover: #d9c5a1; /* change to #e7d58f is you want darker */
+  --color-hover: #d9c5a1;
   --color-light: #f8f9fa;
   --color-dark: #343a40;
 
   --font-family-heading: "Cormorant", sans-serif;
   --font-family-script: "Great Vibes", cursive;
   --font-family-text: "Jost", sans-serif;
+
+  --font-size-xs: 0.75rem; /* 12px */
+  --font-size-small: 0.875rem; /* 14px */
+  --font-size-medium: 1rem; /* 16px */
+  --font-size-large: 1.25rem; /* 20px */
+  --font-size-xl: 1.5rem; /* 24px */
+  --font-size-2xl: 2rem; /* 32px */
+  --font-size-3xl: 3rem; /* 48px */
 
   --spacing-xs: 0.25rem; /* 4px */
   --spacing-sm: 0.5rem; /* 8px */

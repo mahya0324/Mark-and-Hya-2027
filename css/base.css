@@ -24,9 +24,14 @@ a {
   color: var(--color-primary);
 }
 
+a:visited {
+  text-decoration: none;
+}
+
 a:hover {
   color: var(--color-hover);
-  text-decoration: underline;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .btn-dark {

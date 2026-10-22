@@ -19,6 +19,11 @@ section {
   padding: var(--spacing-lg);
 }
 
+.logo-image {
+  height: 50px;
+  width: auto;
+}
+
 .header__menu {
   /* Mobile hamburger menu */
   display: flex;
@@ -33,7 +38,21 @@ section {
   background-color: var(--color-primary);
 }
 
-.logo-image {
-  height: 50px;
-  width: auto;
+.header__links {
+  font-size: var(--font-size-large);
+}
+
+.button_rsvp {
+  padding: 0.5rem 1rem;
+  background: linear-gradient(var(--color-primary), var(--color-third));
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  color: var(--color-secondary);
+  font-weight: 700;
+}
+
+.button_rsvp:hover {
+  background: linear-gradient(var(--color-third), var(--color-primary));
+  color: var(--color-secondary);
 }
