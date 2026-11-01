@@ -58,7 +58,7 @@ a:hover {
 }
 .btn-light {
   background: transparent;
-  color: var(--color-secondary);
+  color: var(--color-primary);
   cursor: pointer;
 }
 

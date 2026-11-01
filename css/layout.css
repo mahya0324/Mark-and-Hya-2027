@@ -11,7 +11,6 @@ section {
 }
 
 /* NAVIGATION */
-
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -43,7 +42,12 @@ section {
 
 /* So the menu and overlay position themselves relative to the header */
 .header {
-  position: relative;
+  position: absolute; /* takes it out of the flow so the hero slides up */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10; /* keeps it above the image */
+  background: linear-gradient(rgba(13, 31, 57, 0.75), transparent);
 }
 
 .overlay {

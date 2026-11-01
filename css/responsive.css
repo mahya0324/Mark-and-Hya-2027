@@ -22,3 +22,29 @@ MEDIA QUERIES */
     display: none;
   }
 }
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 75vh;
+  }
+  .hero--short {
+    min-height: 40vh;
+  }
+  .hero_button {
+    flex-direction: column;
+    width: 100%;
+    max-width: 260px;
+  }
+}
+@media (max-width: 480px) {
+  .hero_button {
+    flex-direction: column;
+    width: 100%;
+    max-width: 150px; /* was 260px */
+    gap: 0.75rem;
+  }
+  .hero_button .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
