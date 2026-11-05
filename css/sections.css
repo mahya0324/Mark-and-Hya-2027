@@ -52,16 +52,16 @@
 .hero_eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.25em;
-  font-size: clamp(0.6rem, 2vw, 1.3rem);
+  font-size: clamp(0.6rem, 1.6vw, 1.3rem);
 }
 .hero_title {
-  font-size: clamp(2.8rem, 9vw, 5.7rem);
+  font-size: clamp(2.8rem, 8vw, 7rem);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1.1;
 }
 .hero_tagline {
-  font-size: clamp(1.5rem, 4.5vw, 3rem);
+  font-size: clamp(1.2rem, 3vw, 3rem);
   line-height: 1;
 }
 .hero_divider {

@@ -115,27 +115,19 @@ section {
 
 .header__links {
   font-size: var(--font-size-md);
+  margin-inline: auto;
+  gap: clamp(
+    1rem,
+    2.2vw,
+    2rem
+  ); /* use whatever property sets the spacing now: gap or margin */
 }
 
 .header__links a {
+  font-size: clamp(0.8rem, 1.3vw, 1.1rem);
   margin-right: var(--spacing-lg);
 }
 
 .header__links a:last-child {
   margin-right: 0;
-}
-
-.button_rsvp {
-  padding: 0.5rem 1rem;
-  background: linear-gradient(var(--color-primary), var(--color-third));
-  border-radius: 50px;
-  border: none;
-  cursor: pointer;
-  color: var(--color-secondary);
-  font-weight: 700;
-}
-
-.button_rsvp:hover {
-  background: linear-gradient(var(--color-third), var(--color-primary));
-  color: var(--color-secondary);
 }

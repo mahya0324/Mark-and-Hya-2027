@@ -23,6 +23,18 @@ MEDIA QUERIES */
   }
 }
 
+@media (min-width: 992px) {
+  /* use your own hamburger breakpoint */
+  .navbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+  .header__links {
+    grid-column: 2; /* links always sit in the middle column */
+  }
+}
+
 @media (max-width: 600px) {
   .hero {
     min-height: 75vh;
@@ -46,5 +58,19 @@ MEDIA QUERIES */
   .hero_button .btn {
     width: 100%;
     text-align: center;
+  }
+  .header__logo img {
+    height: 48px; /* adjust until it feels right */
+    width: 48px; /* adjust until it feels right */
+  }
+  .header__menu > span {
+    width: 22px; /* was 26px */
+    height: 2px;
+  }
+  .header__menu {
+    gap: 4px; /* was 5px */
+  }
+  .hero_bg img {
+    object-position: 60% center;
   }
 }
