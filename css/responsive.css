@@ -133,3 +133,111 @@ MEDIA QUERIES */
     padding-inline: var(--spacing-md);
   }
 }
+
+/* =========================================================
+   OUR STORY PAGE (wider screens)
+   ========================================================= */
+@media (min-width: 40em) {
+  /* milestones: horizontal with dots on a line, wraps 4 + 3 and stays centered */
+  .milestones_list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-xl) 0;
+    max-width: none;
+  }
+  .milestone {
+    flex: 0 1 25%;
+    padding: 1.75rem var(--spacing-sm) 0;
+    text-align: center;
+  }
+  .milestone::before,
+  .milestone:last-child::before {
+    display: block;
+    left: 0;
+    right: 0;
+    top: 0.3rem;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+  .milestone::after {
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 48em) {
+  /* his / her: photo and text side by side, Her is flipped */
+  .pov_inner {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl) calc(var(--spacing-xl) * 2);
+  }
+  .pov--reverse .pov_photo {
+    order: 2;
+  }
+
+  /* photo strips: a grid instead of a swipe */
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+  .strip--four {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .strip_item img {
+    aspect-ratio: 1;
+  }
+}
+
+@media (min-width: 64em) {
+  /* milestones: all 7 in one row */
+  .milestones_list {
+    flex-wrap: nowrap;
+  }
+  .milestone {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .milestone:first-child::before {
+    left: 50%;
+  }
+  .milestone:last-child::before {
+    right: 50%;
+  }
+}
+/* =========================================================
+   POEM (16 stanzas, no dividers)
+   phone: 1 column | 46em (736px) and up: 2 columns | 75em (1200px) and up: 4 columns
+   every column reads top to bottom, then continues at the top of the next one
+   ========================================================= */
+@media (min-width: 46em) {
+  .poem_grid {
+    max-width: 52rem;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(8, auto);
+    grid-auto-flow: column;
+    column-gap: var(--spacing-xl);
+  }
+  .stanza {
+    padding: 1rem 0;
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 75em) {
+  .poem_grid {
+    max-width: 72rem;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, auto);
+    column-gap: clamp(2rem, 3.5vw, 3.5rem);
+  }
+  .stanza {
+    padding: 1.1rem 0;
+    font-size: 0.95rem;
+  }
+}

@@ -19,7 +19,7 @@
   padding-top: 7rem; /* keeps the text from sitting under the nav */
 }
 .hero--short {
-  min-height: 45vh;
+  min-height: 80vh;
 }
 
 /* background image + dark overlay */
@@ -470,4 +470,231 @@
   .quicklink:hover {
     transform: none;
   }
+}
+
+/* =========================================================
+   OUR STORY PAGE
+   (mobile-first; wider-screen rules live in responsive.css)
+   ========================================================= */
+
+/* navy twin of .band-light: photo under a navy overlay */
+.band-dark {
+  color: var(--color-primary);
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--color-secondary) 92%, transparent),
+      color-mix(in srgb, var(--color-secondary) 92%, transparent)
+    ),
+    url("../images/home/hero-bg.png") center / cover;
+}
+.section--roomy {
+  padding: calc(var(--spacing-xl) * 1.75) 0;
+}
+
+/* buttons placed on a cream band: .band-light a would make the text navy on navy */
+.band-light .btn-dark {
+  color: var(--color-primary);
+}
+.band-light .btn-dark:hover {
+  color: var(--color-secondary);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+}
+.btn-row .btn {
+  display: inline-block;
+}
+
+/* title helpers */
+.section_title--tight {
+  margin-bottom: var(--spacing-sm);
+}
+.section_year {
+  margin-bottom: var(--spacing-xl);
+  text-align: center;
+  font-family: var(--font-family-script);
+  font-size: 2rem;
+  letter-spacing: 0.3em;
+}
+.section_subtitle {
+  margin-bottom: var(--spacing-xl);
+  text-align: center;
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* MILESTONES (vertical timeline on phones) */
+.milestones_list {
+  list-style: none;
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 0;
+}
+.milestone {
+  position: relative;
+  padding: 0 0 var(--spacing-lg) 2rem;
+}
+.milestone::before {
+  /* the line */
+  content: "";
+  position: absolute;
+  left: 0.3rem;
+  top: 0.4rem;
+  bottom: -0.4rem;
+  width: 1px;
+  background-color: currentColor;
+  opacity: 0.3;
+}
+.milestone:last-child::before {
+  display: none;
+}
+.milestone::after {
+  /* the dot */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+.milestone_date {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.milestone_title {
+  margin-top: 0.15rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.milestone_text {
+  margin-top: 0.25rem;
+  font-family: var(--font-family-heading);
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+/* HIS / HER POINT OF VIEW */
+.pov_inner {
+  display: grid;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+.pov_photo {
+  width: 100%;
+  max-width: 30rem; /* square, but capped so the page doesn't get endless */
+  margin: 0;
+  justify-self: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-hover);
+}
+.pov_photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%; /* keeps faces in frame on portrait photos */
+}
+.pov_text {
+  max-width: 34rem;
+  justify-self: center;
+  text-align: center;
+}
+.pov_label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+.pov_label::before,
+.pov_label::after {
+  content: "";
+  flex: 0 1 3rem;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.4;
+}
+.pov_heading {
+  margin: var(--spacing-sm) 0 var(--spacing-md);
+  font-size: clamp(2.2rem, 7vw, 3.25rem);
+  line-height: 1.1;
+}
+.pov_body {
+  font-size: clamp(1rem, 2.4vw, 1.1rem);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+/* POEM (16 stanzas: 1 column on phones, 2 on tablets, 4 on desktop) */
+.poem_grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+.stanza {
+  margin: 0;
+  padding: 1.25rem var(--spacing-sm);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: center;
+}
+.stanza_line {
+  display: block;
+  text-wrap: balance;
+}
+
+/* PHOTO STRIPS (swipe on phones, grid on wider screens) */
+.strip {
+  display: flex;
+  gap: var(--spacing-md);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--spacing-md);
+  scrollbar-width: thin;
+  list-style: none;
+  margin: 0 calc(var(--spacing-md) * -1); /* scroller touches the screen edges */
+  padding: 0 var(--spacing-md) var(--spacing-sm);
+}
+.strip_item {
+  flex: 0 0 70%; /* the next photo peeks in, hinting that you can swipe */
+  scroll-snap-align: start;
+  margin: 0;
+}
+.strip_item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1px solid var(--color-hover);
+}
+
+/* PROPOSAL VIDEO (portrait) */
+.proposal_video {
+  display: block;
+  height: min(80vh, 50rem);
+  height: min(80svh, 50rem);
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background-color: #000;
+  border: 1px solid var(--color-hover);
 }
