@@ -99,3 +99,375 @@
   font-size: clamp(0.75rem, 2.5vw, 0.95rem);
   padding: clamp(0.6rem, 2vw, 0.8rem) clamp(1.2rem, 5vw, 2rem);
 }
+
+/* =========================================================
+   SHARED BITS FOR THE HOME SECTIONS
+   (mobile-first; the wider-screen rules live in responsive.css)
+   ========================================================= */
+.band-light {
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--color-primary) 94%, transparent),
+      color-mix(in srgb, var(--color-primary) 94%, transparent)
+    ),
+    url("../images/home/hero-bg.png") center / cover;
+}
+.band-light a {
+  color: var(--color-secondary);
+}
+
+.section_title {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+/* thin lines on either side of the title, like the inspo */
+.section_title--lined {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+}
+.section_title--lined::before,
+.section_title--lined::after {
+  content: "";
+  flex: 0 1 4rem;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.4;
+}
+
+/* the icon files have white backgrounds, multiply lets the cream show through */
+.icon-blend {
+  mix-blend-mode: multiply;
+  object-fit: contain;
+}
+
+/* COUNTDOWN */
+.countdown {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--spacing-xl) var(--spacing-md);
+  text-align: center;
+}
+.countdown_box {
+  display: flex;
+  justify-content: center;
+}
+.countdown_unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding-inline: clamp(0.7rem, 3.5vw, 3rem);
+}
+.countdown_unit + .countdown_unit {
+  border-left: 1px solid
+    color-mix(in srgb, var(--color-secondary) 35%, transparent);
+}
+.countdown_number {
+  font-family: var(--font-family-heading);
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums; /* digits don't jiggle each second */
+}
+.countdown_label {
+  margin-top: 0.4rem;
+  font-size: clamp(0.55rem, 1.8vw, 0.8rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.countdown_text {
+  margin-top: var(--spacing-lg);
+  font-size: clamp(0.7rem, 2vw, 0.95rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* STORY PREVIEW */
+.story {
+  display: grid;
+  padding: 0; /* the photo runs edge to edge, so no section padding */
+}
+.story_image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+.story_image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.story_content {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl) var(--spacing-lg) calc(var(--spacing-xl) * 1.5);
+  text-align: center;
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--color-secondary) 92%, transparent),
+      color-mix(in srgb, var(--color-secondary) 92%, transparent)
+    ),
+    url("../images/home/hero-bg.png") center / cover;
+}
+.story_text {
+  width: 100%;
+  max-width: 32rem;
+}
+.story_title {
+  font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.story_subtitle {
+  margin-top: 0.25rem;
+  font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+  line-height: 1.2;
+}
+.story_divider img {
+  display: block;
+  width: clamp(160px, 35vw, 260px);
+  aspect-ratio: 4 / 1;
+  object-fit: cover;
+  margin: var(--spacing-sm) auto;
+  opacity: 0.7;
+}
+.story_dialogue p {
+  margin: 0.35rem 0;
+  font-size: clamp(0.95rem, 2.4vw, 1.05rem);
+}
+.story_dialogue .quote {
+  font-family: var(--font-family-heading);
+  font-style: italic;
+  font-size: 1.25em;
+}
+.story_ending {
+  margin: var(--spacing-md) auto var(--spacing-lg);
+  font-size: clamp(0.95rem, 2.4vw, 1.05rem);
+  text-wrap: balance;
+}
+.story_ending .together {
+  font-family: var(--font-family-script);
+  font-size: 1.7em;
+  line-height: 1;
+}
+.story .btn {
+  display: inline-block;
+}
+
+/* WEDDING DAY TIMELINE */
+.timeline {
+  padding: var(--spacing-xl) 0;
+}
+.timeline_list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-lg) var(--spacing-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.timeline_item {
+  flex: 0 1 40%; /* two per row on phones */
+  text-align: center;
+}
+.timeline_arrow {
+  display: none; /* arrows only make sense in a single row, see responsive.css */
+}
+.timeline_icon {
+  display: block;
+  width: clamp(2.75rem, 8vw, 3.5rem);
+  height: clamp(2.75rem, 8vw, 3.5rem);
+  margin-inline: auto;
+}
+.timeline_time {
+  margin-top: 0.5rem;
+  font-family: var(--font-family-text);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+.timeline_label {
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.timeline_arrow img {
+  display: block;
+  width: 0.9rem;
+  height: auto;
+  opacity: 0.6;
+}
+
+/* TRAVEL GUIDE PREVIEW */
+.travel {
+  padding: var(--spacing-xl) 0 calc(var(--spacing-xl) * 1.5);
+  text-align: center;
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--color-secondary) 90%, transparent),
+      color-mix(in srgb, var(--color-secondary) 90%, transparent)
+    ),
+    url("../images/home/hero-bg.png") center / cover;
+}
+.travel_grid {
+  display: grid;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: transform 0.3s ease;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl) var(--spacing-lg);
+}
+.travel_card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 40%, transparent);
+  transition: border-color 0.3s ease;
+}
+.travel_card:hover {
+  transform: translateY(-4px);
+  transition: transform 0.3s ease;
+}
+.travel_card:hover img {
+  border-color: var(--color-hover); /* the thin frame brightens on hover */
+}
+.travel_card h3 {
+  margin-top: var(--spacing-md);
+  font-family: var(--font-family-text);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.travel_card p {
+  max-width: 22rem;
+  margin: 0.35rem auto 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+.travel_cta {
+  margin-top: var(--spacing-xl);
+}
+.travel .btn {
+  display: inline-block;
+}
+
+/* QUICK LINKS */
+.quicklinks {
+  padding: var(--spacing-xl) 0;
+}
+.quicklinks_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-xl) var(--spacing-md);
+}
+.quicklinks_grid .quicklink:last-child {
+  grid-column: 1 / -1; /* 5th item sits centered on its own row on phones */
+}
+.quicklink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+.quicklink:hover {
+  color: var(--color-hover);
+  transform: translateY(-4px);
+  transition: transform 0.5s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .quicklink,
+  .travel_card {
+    transition: none;
+  }
+  .quicklink:hover,
+  .travel_card:hover {
+    transform: none;
+  }
+}
+.quicklink_icon {
+  width: 3rem;
+  height: 3rem;
+}
+.quicklink_title {
+  margin-top: 0.5rem;
+  font-family: var(--font-family-text);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.quicklink_text {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  opacity: 0.75;
+}
+
+/* FOOTER */
+.footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--spacing-xl) var(--spacing-md);
+  text-align: center;
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--color-secondary) 94%, transparent),
+      color-mix(in srgb, var(--color-secondary) 94%, transparent)
+    ),
+    url("../images/home/hero-bg.png") center / cover;
+}
+.footer_logo {
+  display: block;
+  height: 80px;
+  width: auto;
+  margin: 0 auto var(--spacing-md);
+}
+.footer_date {
+  font-size: clamp(0.7rem, 2.2vw, 0.9rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.footer_thanks {
+  margin-top: 0.75rem;
+  font-size: clamp(0.7rem, 2.2vw, 0.95rem);
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+.footer_credit {
+  margin-top: var(--spacing-md);
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quicklink {
+    transition: none;
+  }
+  .quicklink:hover {
+    transform: none;
+  }
+}

@@ -15,11 +15,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant&family=Great+Vibes&family=Jost&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
 
     <script src="js/script.js" defer></script>
+    <script src="js/countdown.js" defer></script>
   </head>
 
   <!-- Content Begins Here -->
@@ -27,7 +28,7 @@
   <body>
     <header class="header">
       <nav class="navbar">
-        <a href="/" class="header__logo">
+        <a href="index.html" class="header__logo">
           <img src="images/logo.png" alt="MH" class="logo-image" />
         </a>
 
@@ -88,15 +89,266 @@
         <a href="pages/our-story.html" class="btn btn-light">Our Story</a>
       </div>
     </section>
-    <div class="container">
-      <h1>Welcome to MH Wedding</h1>
-      <p class="script-font">
-        Join us for a celebration of love and commitment!
-      </p>
-    </div>
+    <main>
+      <!-- COUNTDOWN -->
+      <section class="countdown band-light">
+        <div
+          class="countdown_box"
+          role="timer"
+          data-countdown="2027-03-24T14:00:00+08:00"
+        >
+          <div class="countdown_unit">
+            <span class="countdown_number" data-unit="days">00</span>
+            <span class="countdown_label">Days</span>
+          </div>
+          <div class="countdown_unit">
+            <span class="countdown_number" data-unit="hours">00</span>
+            <span class="countdown_label">Hours</span>
+          </div>
+          <div class="countdown_unit">
+            <span class="countdown_number" data-unit="minutes">00</span>
+            <span class="countdown_label">Minutes</span>
+          </div>
+          <div class="countdown_unit">
+            <span class="countdown_number" data-unit="seconds">00</span>
+            <span class="countdown_label">Seconds</span>
+          </div>
+        </div>
+        <p
+          class="countdown_text"
+          data-countdown-message
+          data-done-text="We said “I Do”!"
+        >
+          Until we say “I Do”
+        </p>
+      </section>
+
+      <!-- STORY PREVIEW -->
+      <section class="story">
+        <div class="story_image">
+          <img
+            src="images/home/story.png"
+            alt="Mark and Hya smiling together"
+          />
+        </div>
+        <div class="story_content">
+          <div class="story_text">
+            <h2 class="story_title">Our Story Begins Years Ago</h2>
+            <p class="script-font story_subtitle">
+              It all started with a simple question
+            </p>
+            <div class="story_divider" aria-hidden="true">
+              <img src="images/home/divider.png" alt="" />
+            </div>
+            <div class="story_dialogue">
+              <p><span class="quote">“Kayo po, ate?”</span> he asked.</p>
+              <p>
+                <span class="quote">“Hyacinth po,”</span> she replied with a
+                smile.
+              </p>
+              <p>
+                <span class="quote">“Ikaw pala ’yun,”</span> his eyes widened in
+                surprise.
+              </p>
+            </div>
+            <p class="story_ending">
+              She looked at him, confused, unaware that this brief conversation
+              would become the beginning of a beautiful journey they would one
+              day share <span class="together">together.</span>
+            </p>
+            <a href="pages/our-story.html" class="btn btn-light"
+              >Read Our Story</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- WEDDING DAY TIMELINE -->
+      <section class="timeline band-light">
+        <div class="container">
+          <h2 class="section_title section_title--lined">Wedding Day</h2>
+          <ol class="timeline_list">
+            <li class="timeline_item">
+              <img
+                src="images/icons/inc.png"
+                alt=""
+                class="timeline_icon icon-blend"
+              />
+              <h3 class="timeline_time">2:00 PM</h3>
+              <p class="timeline_label">Wedding Ceremony</p>
+            </li>
+            <li class="timeline_arrow" aria-hidden="true">
+              <img src="images/icons/arrow.png" alt="" class="icon-blend" />
+            </li>
+            <li class="timeline_item">
+              <img
+                src="images/icons/sunset.png"
+                alt=""
+                class="timeline_icon icon-blend"
+              />
+              <h3 class="timeline_time">4:30 PM</h3>
+              <p class="timeline_label">Social Hour</p>
+            </li>
+            <li class="timeline_arrow" aria-hidden="true">
+              <img src="images/icons/arrow.png" alt="" class="icon-blend" />
+            </li>
+            <li class="timeline_item">
+              <img
+                src="images/icons/portrait.png"
+                alt=""
+                class="timeline_icon icon-blend"
+              />
+              <h3 class="timeline_time">5:30 PM</h3>
+              <p class="timeline_label">Golden Hour Portraits</p>
+            </li>
+            <li class="timeline_arrow" aria-hidden="true">
+              <img src="images/icons/arrow.png" alt="" class="icon-blend" />
+            </li>
+            <li class="timeline_item">
+              <img
+                src="images/icons/dinner.png"
+                alt=""
+                class="timeline_icon icon-blend"
+              />
+              <h3 class="timeline_time">6:00 PM</h3>
+              <p class="timeline_label">Dinner Reception</p>
+            </li>
+            <li class="timeline_arrow" aria-hidden="true">
+              <img src="images/icons/arrow.png" alt="" class="icon-blend" />
+            </li>
+            <li class="timeline_item">
+              <img
+                src="images/icons/celebration.png"
+                alt=""
+                class="timeline_icon icon-blend"
+              />
+              <h3 class="timeline_time">7:00 PM</h3>
+              <p class="timeline_label">Celebration</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- TRAVEL GUIDE PREVIEW -->
+      <section class="travel">
+        <div class="container">
+          <h2 class="section_title">Travel Guide</h2>
+          <div class="travel_grid">
+            <a href="pages/travel-guide-stay.html#flight" class="travel_card">
+              <img
+                src="images/home/pic-flight.png"
+                alt="Airplane flying toward Camarines Sur"
+              />
+              <h3>Flight</h3>
+              <p>Everything you need to know about flying to Camarines Sur</p>
+            </a>
+            <a
+              href="pages/travel-guide-stay.html#transportation"
+              class="travel_card"
+            >
+              <img
+                src="images/home/pic-transport.png"
+                alt="Road leading to Iriga City"
+              />
+              <h3>Transportation</h3>
+              <p>Land transportation, commuter bus, or private car</p>
+            </a>
+            <a
+              href="pages/travel-guide-stay.html#accommodations"
+              class="travel_card"
+            >
+              <img
+                src="images/home/pic-accommodation.png"
+                alt="Hotel near the wedding venue"
+              />
+              <h3>Accommodations</h3>
+              <p>Recommended hotels near the wedding venue</p>
+            </a>
+            <a href="pages/bicol-experience.html" class="travel_card">
+              <img
+                src="images/home/pic-things.png"
+                alt="Beach in Camarines Sur"
+              />
+              <h3>Things to Do</h3>
+              <p>Discover beaches, food, and attractions in Camarines Sur</p>
+            </a>
+          </div>
+          <div class="travel_cta">
+            <a href="pages/travel-guide-stay.html" class="btn btn-light"
+              >View Travel Guide</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- QUICK LINKS -->
+      <section class="quicklinks band-light">
+        <div class="container">
+          <div class="quicklinks_grid">
+            <a href="pages/wedding-day.html" class="quicklink">
+              <img
+                src="images/icons/i-venue.svg"
+                alt=""
+                class="quicklink_icon icon-blend"
+              />
+              <h3 class="quicklink_title">Venue Map</h3>
+              <p class="quicklink_text">
+                View ceremony and reception locations
+              </p>
+            </a>
+            <a href="pages/album.html" class="quicklink">
+              <img
+                src="images/icons/i-gallery.svg"
+                alt=""
+                class="quicklink_icon icon-blend"
+              />
+              <h3 class="quicklink_title">Gallery</h3>
+              <p class="quicklink_text">A glimpse of our special moments</p>
+            </a>
+            <a href="pages/gifts.html" class="quicklink">
+              <img
+                src="images/icons/i-gift.svg"
+                alt=""
+                class="quicklink_icon icon-blend"
+              />
+              <h3 class="quicklink_title">Registry</h3>
+              <p class="quicklink_text">View gift ideas for the couple</p>
+            </a>
+            <a href="pages/rsvp.html" class="quicklink">
+              <img
+                src="images/icons/i-rsvp.svg"
+                alt=""
+                class="quicklink_icon icon-blend"
+              />
+              <h3 class="quicklink_title">RSVP</h3>
+              <p class="quicklink_text">Please respond before February 2027</p>
+            </a>
+            <a href="pages/faqs.html" class="quicklink">
+              <img
+                src="images/icons/i-faqs.svg"
+                alt=""
+                class="quicklink_icon icon-blend"
+              />
+              <h3 class="quicklink_title">FAQs</h3>
+              <p class="quicklink_text">Find answers to common questions</p>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <img src="images/logo.png" alt="MH" class="footer_logo" />
+      <p class="footer_date">March 24, 2027 &bull; Iriga City, Camarines Sur</p>
+      <p class="footer_thanks">Thank you for being a part of our story</p>
+      <p class="footer_credit">Made with love by the groom &amp; bride</p>
+    </footer>
   </body>
 </html>
 
-<!-- Arrange Mobile Design
- -Make Logo and Burger Smaller
- -Make Buttong Side by side -->
+<!-- FOR PLACEHOLDER CHANGES IN THE FUTURE
+ -Cream Section Background
+ -Navy Section Background
+ -Story image change to something more centered
+ -Travel card link to specific sections of the travel guide page
+ -->

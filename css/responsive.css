@@ -74,3 +74,62 @@ MEDIA QUERIES */
     object-position: 60% center;
   }
 }
+
+/* =========================================================
+   HOME SECTIONS (wider screens)
+   ========================================================= */
+@media (min-width: 40em) {
+  /* story: photo left, text right */
+  .story {
+    grid-template-columns: 1fr 1fr;
+  }
+  .story_image {
+    aspect-ratio: auto;
+  }
+
+  /* timeline: one row with arrows between the steps */
+  .timeline_list {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+  .timeline_item {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .timeline_arrow {
+    display: block;
+    flex: 0 0 auto;
+    padding-top: 1.25rem;
+  }
+
+  /* travel: 2 x 2 */
+  .travel_grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* quick links: one row with thin dividers */
+  .quicklinks_grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+  }
+  .quicklinks_grid .quicklink:last-child {
+    grid-column: auto;
+  }
+  .quicklink {
+    padding-inline: var(--spacing-sm);
+  }
+  .quicklink + .quicklink {
+    border-left: 1px solid
+      color-mix(in srgb, var(--color-secondary) 20%, transparent);
+  }
+}
+
+@media (min-width: 64em) {
+  .travel_grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .quicklink {
+    padding-inline: var(--spacing-md);
+  }
+}
