@@ -88,8 +88,493 @@
       </div>
     </section>
 
-    <main class="container">
-      <!-- Wedding Day content goes here -->
+    <main>
+      <!-- THE DAY AT A GLANCE -->
+      <section id="schedule" class="glance band-light section--roomy">
+        <div class="container">
+          <h2 class="section_title section_title--tight">
+            The Day at a Glance
+          </h2>
+          <div class="section_divider section_divider--dark" aria-hidden="true">
+            <img src="../images/home/divider.png" alt="" />
+          </div>
+          <div class="glance_inner">
+            <ol class="schedule">
+              <li class="schedule_item">
+                <p class="schedule_time">1:30 PM</p>
+                <div>
+                  <h3 class="schedule_title">Guest Arrival</h3>
+                  <p class="schedule_text">Guests are welcome to arrive.</p>
+                </div>
+              </li>
+              <li class="schedule_item">
+                <p class="schedule_time">2:00 PM</p>
+                <div>
+                  <h3 class="schedule_title">Wedding Ceremony</h3>
+                  <p class="schedule_text">A moment of forever.</p>
+                </div>
+              </li>
+              <li class="schedule_item">
+                <p class="schedule_time">4:30 PM</p>
+                <div>
+                  <h3 class="schedule_title">Social Hour</h3>
+                  <p class="schedule_text">Light bites and good company.</p>
+                </div>
+              </li>
+              <li class="schedule_item">
+                <p class="schedule_time">5:30 PM</p>
+                <div>
+                  <h3 class="schedule_title">Golden Hour Portraits</h3>
+                  <p class="schedule_text">Photos as the sun sets.</p>
+                </div>
+              </li>
+              <li class="schedule_item">
+                <p class="schedule_time">6:00 PM</p>
+                <div>
+                  <h3 class="schedule_title">Dinner Reception</h3>
+                  <p class="schedule_text">Dinner is served.</p>
+                </div>
+              </li>
+              <li class="schedule_item">
+                <p class="schedule_time">6:30 PM</p>
+                <div>
+                  <h3 class="schedule_title">Cake Cutting</h3>
+                  <p class="schedule_text">A sweet moment together.</p>
+                </div>
+              </li>
+              <li class="schedule_item">
+                <p class="schedule_time">6:45 PM</p>
+                <div>
+                  <h3 class="schedule_title">First Dance</h3>
+                  <p class="schedule_text">Our first dance as one.</p>
+                </div>
+              </li>
+              <li class="schedule_item">
+                <p class="schedule_time">7:00 PM</p>
+                <div>
+                  <h3 class="schedule_title">Celebration</h3>
+                  <p class="schedule_text">Let’s dance the night away!</p>
+                </div>
+              </li>
+              <li class="schedule_item">
+                <p class="schedule_time">9:00 PM</p>
+                <div>
+                  <h3 class="schedule_title">Send-Off</h3>
+                  <p class="schedule_text">Thank you for being here!</p>
+                </div>
+              </li>
+              <!-- more rows? copy one whole <li class="schedule_item"> block -->
+            </ol>
+
+            <aside class="dresscode">
+              <div class="dresscode_group">
+                <p class="dresscode_label">Dress Code</p>
+                <p class="script-font dresscode_value">Formal Attire</p>
+              </div>
+
+              <div class="dresscode_group">
+                <p class="dresscode_label">Color Palette</p>
+                <!-- CHANGE THE 4 COLORS in sections.css, look for ".palette" -->
+                <ul class="palette">
+                  <li class="swatch swatch--1">
+                    <span class="visually-hidden">Navy</span>
+                  </li>
+                  <li class="swatch swatch--2">
+                    <span class="visually-hidden">Dusty blue</span>
+                  </li>
+                  <li class="swatch swatch--3">
+                    <span class="visually-hidden">Champagne</span>
+                  </li>
+                  <li class="swatch swatch--4">
+                    <span class="visually-hidden">Ivory</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="dresscode_group">
+                <p class="dresscode_label">Venue Map</p>
+                <p class="dresscode_note">
+                  Click on the image below to see the navigation / map location.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- CEREMONY & RECEPTION (the homepage "Venue Map" card can link to wedding-day.html#venues) -->
+      <section id="venues" class="venues band-dark section--roomy">
+        <div class="container">
+          <h2 class="visually-hidden">Ceremony and Reception</h2>
+          <div class="venues_grid split">
+            <article class="venue">
+              <span class="venue_icon" aria-hidden="true"
+                ><img src="../images/icons/inc.png" alt=""
+              /></span>
+              <h3 class="venue_type">Ceremony</h3>
+              <p class="venue_name">Ceremony Venue Name</p>
+              <p class="venue_detail">Street Address, Iriga City</p>
+              <p class="venue_detail">2:00 PM</p>
+              <!-- TODO: replace the link below. In Google Maps: find the place > Share > Copy link.
+                   Or pin exact coordinates: ...maps/search/?api=1&query=13.4217,123.4119 -->
+              <a
+                class="venue_map"
+                href="https://www.google.com/maps/search/?api=1&amp;query=Iriga+City+Camarines+Sur"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open the ceremony venue in Google Maps (opens in a new tab)"
+              >
+                <img
+                  src="../images/placeholder/ph_album.jpg"
+                  alt="Ceremony venue"
+                  loading="lazy"
+                />
+                <span class="venue_map_label">View on Google Maps</span>
+              </a>
+            </article>
+
+            <article class="venue">
+              <span class="venue_icon" aria-hidden="true"
+                ><img src="../images/icons/dinner.png" alt=""
+              /></span>
+              <h3 class="venue_type">Reception</h3>
+              <p class="venue_name">Reception Venue Name</p>
+              <p class="venue_detail">Street Address, Iriga City</p>
+              <p class="venue_detail">6:00 PM</p>
+              <!-- TODO: replace the link below with the reception pin -->
+              <a
+                class="venue_map"
+                href="https://www.google.com/maps/search/?api=1&amp;query=Iriga+City+Camarines+Sur"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open the reception venue in Google Maps (opens in a new tab)"
+              >
+                <img
+                  src="../images/placeholder/ph_faqs.jpg"
+                  alt="Reception venue"
+                  loading="lazy"
+                />
+                <span class="venue_map_label">View on Google Maps</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAMILY (groom's side first) -->
+      <section id="family" class="family band-light section--roomy">
+        <div class="container">
+          <h2 class="section_title section_title--tight">Family</h2>
+          <div class="section_divider section_divider--dark" aria-hidden="true">
+            <img src="../images/home/divider.png" alt="" />
+          </div>
+          <div class="family_grid split">
+            <article class="family_card">
+              <h3 class="family_title">The Groom’s Family</h3>
+              <figure class="family_photo">
+                <img
+                  src="../images/placeholder/ph_story.jpg"
+                  alt="The groom’s family"
+                  loading="lazy"
+                />
+              </figure>
+              <p class="family_parents">Mr. &amp; Mrs. Surname</p>
+              <p class="family_names">
+                Father’s Full Name &amp; Mother’s Full Name
+              </p>
+              <ul class="family_siblings">
+                <li>Sibling Name</li>
+                <li>Sibling Name</li>
+              </ul>
+            </article>
+            <article class="family_card">
+              <h3 class="family_title">The Bride’s Family</h3>
+              <figure class="family_photo">
+                <img
+                  src="../images/placeholder/ph_rsvp.jpg"
+                  alt="The bride’s family"
+                  loading="lazy"
+                />
+              </figure>
+              <p class="family_parents">Mr. &amp; Mrs. Surname</p>
+              <p class="family_names">
+                Father’s Full Name &amp; Mother’s Full Name
+              </p>
+              <ul class="family_siblings">
+                <li>Sibling Name</li>
+                <li>Sibling Name</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- WEDDING PARTY (groom's side first) -->
+      <section id="party" class="party band-dark section--roomy">
+        <div class="container">
+          <h2 class="section_title section_title--tight">Wedding Party</h2>
+          <div class="section_divider" aria-hidden="true">
+            <img src="../images/home/divider.png" alt="" />
+          </div>
+          <div class="party_grid split">
+            <div class="party_side">
+              <h3 class="party_side_title">The Groom’s Side</h3>
+              <div class="party_featured">
+                <figure class="person">
+                  <div class="person_photo">
+                    <img
+                      src="../images/placeholder/ph_story.jpg"
+                      alt="Best Man"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>
+                    <p class="person_role">Best Man</p>
+                    <p class="person_name">Full Name</p>
+                  </figcaption>
+                </figure>
+                <figure class="person">
+                  <div class="person_photo">
+                    <img
+                      src="../images/placeholder/ph_travel.jpg"
+                      alt="Ring Bearer"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>
+                    <p class="person_role">Ring Bearer</p>
+                    <p class="person_name">Full Name</p>
+                  </figcaption>
+                </figure>
+              </div>
+              <h4 class="party_group_title">Groomsmen</h4>
+              <div class="party_group">
+                <figure class="person person--small">
+                  <div class="person_photo">
+                    <img
+                      src="../images/placeholder/ph_wedding_day.jpg"
+                      alt="Groomsman 1"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>
+                    <p class="person_name">Full Name</p>
+                    <p class="person_note">Friend of the Groom</p>
+                  </figcaption>
+                </figure>
+                <figure class="person person--small">
+                  <div class="person_photo">
+                    <img
+                      src="../images/placeholder/ph_rsvp.jpg"
+                      alt="Groomsman 2"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>
+                    <p class="person_name">Full Name</p>
+                    <p class="person_note">Friend of the Groom</p>
+                  </figcaption>
+                </figure>
+                <figure class="person person--small">
+                  <div class="person_photo">
+                    <img
+                      src="../images/placeholder/ph_gift.jpg"
+                      alt="Groomsman 3"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>
+                    <p class="person_name">Full Name</p>
+                    <p class="person_note">Friend of the Groom</p>
+                  </figcaption>
+                </figure>
+                <figure class="person person--small">
+                  <div class="person_photo">
+                    <img
+                      src="../images/placeholder/ph_bicol.jpg"
+                      alt="Groomsman 4"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>
+                    <p class="person_name">Full Name</p>
+                    <p class="person_note">Friend of the Groom</p>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="party_side">
+              <h3 class="party_side_title">The Bride’s Side</h3>
+              <div class="party_featured">
+                <figure class="person">
+                  <div class="person_photo">
+                    <img
+                      src="../images/placeholder/ph_story.jpg"
+                      alt="Maid of Honor"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>
+                    <p class="person_role">Maid of Honor</p>
+                    <p class="person_name">Full Name</p>
+                  </figcaption>
+                </figure>
+                <figure class="person">
+                  <div class="person_photo">
+                    <img
+                      src="../images/placeholder/ph_travel.jpg"
+                      alt="Flower Girl"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>
+                    <p class="person_role">Flower Girl</p>
+                    <p class="person_name">Full Name</p>
+                  </figcaption>
+                </figure>
+              </div>
+              <h4 class="party_group_title">Bridesmaids</h4>
+              <div class="party_group">
+                <figure class="person person--small">
+                  <div class="person_photo">
+                    <img
+                      src="../images/placeholder/ph_wedding_day.jpg"
+                      alt="Bridesmaid 1"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>
+                    <p class="person_name">Full Name</p>
+                    <p class="person_note">Friend of the Bride</p>
+                  </figcaption>
+                </figure>
+                <figure class="person person--small">
+                  <div class="person_photo">
+                    <img
+                      src="../images/placeholder/ph_rsvp.jpg"
+                      alt="Bridesmaid 2"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>
+                    <p class="person_name">Full Name</p>
+                    <p class="person_note">Friend of the Bride</p>
+                  </figcaption>
+                </figure>
+                <figure class="person person--small">
+                  <div class="person_photo">
+                    <img
+                      src="../images/placeholder/ph_gift.jpg"
+                      alt="Bridesmaid 3"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>
+                    <p class="person_name">Full Name</p>
+                    <p class="person_note">Friend of the Bride</p>
+                  </figcaption>
+                </figure>
+                <figure class="person person--small">
+                  <div class="person_photo">
+                    <img
+                      src="../images/placeholder/ph_bicol.jpg"
+                      alt="Bridesmaid 4"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>
+                    <p class="person_name">Full Name</p>
+                    <p class="person_note">Friend of the Bride</p>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SPONSORS -->
+      <section id="sponsors" class="sponsors band-light section--roomy">
+        <div class="container">
+          <div class="sponsors_block">
+            <h2 class="section_title section_title--tight">
+              Principal Sponsors
+            </h2>
+            <div
+              class="section_divider section_divider--dark"
+              aria-hidden="true"
+            >
+              <img src="../images/home/divider.png" alt="" />
+            </div>
+            <div class="sponsors_grid split">
+              <div>
+                <h3 class="script-font sponsors_side">Groom’s Side</h3>
+                <ul class="name_list">
+                  <li>Mr. &amp; Mrs. Groom Sponsor 1</li>
+                  <li>Mr. &amp; Mrs. Groom Sponsor 2</li>
+                  <li>Mr. &amp; Mrs. Groom Sponsor 3</li>
+                  <li>Mr. &amp; Mrs. Groom Sponsor 4</li>
+                  <li>Mr. &amp; Mrs. Groom Sponsor 5</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="script-font sponsors_side">Bride’s Side</h3>
+                <ul class="name_list">
+                  <li>Mr. &amp; Mrs. Bride Sponsor 1</li>
+                  <li>Mr. &amp; Mrs. Bride Sponsor 2</li>
+                  <li>Mr. &amp; Mrs. Bride Sponsor 3</li>
+                  <li>Mr. &amp; Mrs. Bride Sponsor 4</li>
+                  <li>Mr. &amp; Mrs. Bride Sponsor 5</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="sponsors_block">
+            <h2 class="section_title section_title--tight">
+              Ninong &amp; Ninang
+            </h2>
+            <div
+              class="section_divider section_divider--dark"
+              aria-hidden="true"
+            >
+              <img src="../images/home/divider.png" alt="" />
+            </div>
+            <!-- ADD MORE NAMES: copy a whole <li>...</li> line and paste it anywhere in this list.
+                 The names flow into 1, 2 or 3 columns by themselves. -->
+            <ul class="name_list name_list--flow">
+              <li>Ninong Full Name 1</li>
+              <li>Ninang Full Name 1</li>
+              <li>Ninong Full Name 2</li>
+              <li>Ninang Full Name 2</li>
+              <li>Ninong Full Name 3</li>
+              <li>Ninang Full Name 3</li>
+              <li>Ninong Full Name 4</li>
+              <li>Ninang Full Name 4</li>
+              <li>Ninong Full Name 5</li>
+              <li>Ninang Full Name 5</li>
+              <li>Ninong Full Name 6</li>
+              <li>Ninang Full Name 6</li>
+              <li>Ninong Full Name 7</li>
+              <li>Ninang Full Name 7</li>
+              <li>Ninong Full Name 8</li>
+              <li>Ninang Full Name 8</li>
+              <li>Ninong Full Name 9</li>
+              <li>Ninang Full Name 9</li>
+              <li>Ninong Full Name 10</li>
+              <li>Ninang Full Name 10</li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="footer">
+      <img src="../images/logo.png" alt="MH" class="footer_logo" />
+      <p class="footer_date">March 24, 2027 &bull; Iriga City, Camarines Sur</p>
+      <p class="footer_thanks">Thank you for being a part of our story</p>
+      <p class="footer_credit">Made with love by the groom &amp; bride</p>
+    </footer>
   </body>
 </html>

@@ -691,3 +691,446 @@
   background-color: #000;
   border: 1px solid var(--color-hover);
 }
+
+/* =========================================================
+   WEDDING DAY PAGE
+   (mobile-first; wider-screen rules live in responsive.css)
+   ========================================================= */
+
+/* text that only screen readers see */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* title + your divider image instead of side lines */
+.section_divider {
+  --divider-pull: 1.25rem; /* >>> raise to move the divider closer to the title, lower to move it away <<< */
+}
+.section_divider img {
+  display: block;
+  width: clamp(160px, 35vw, 260px);
+  aspect-ratio: 4 / 1;
+  object-fit: cover;
+  /* the image has empty space above and below the ornament, negative margins cancel it out */
+  margin: calc(var(--divider-pull) * -1) auto
+    calc(var(--spacing-lg) - var(--divider-pull));
+  opacity: 0.7;
+}
+/* on cream bands the light divider is flipped dark */
+.section_divider--dark img {
+  filter: invert(1);
+  mix-blend-mode: multiply;
+}
+
+/* THE DAY AT A GLANCE */
+.glance_inner {
+  display: grid;
+  align-items: stretch; /* the dress code card grows to match the schedule's height */
+  gap: calc(var(--spacing-xl) * 1.5);
+}
+.schedule {
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.schedule_item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.25rem 1.5rem 1fr; /* time | dot | text */
+  padding: 0.7rem 0;
+}
+/* the dot */
+.schedule_item::before {
+  content: "";
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  margin-top: 0.42rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+/* the line: runs from this dot down to the next one */
+.schedule_item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 6rem; /* middle of the dot column: 5.25rem + 0.75rem */
+  top: 1.42rem;
+  bottom: -1.42rem;
+  width: 1px;
+  background-color: currentColor;
+  opacity: 0.3;
+}
+.schedule_time {
+  grid-column: 1;
+  grid-row: 1;
+  padding-top: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.schedule_item > div {
+  grid-column: 3;
+  grid-row: 1;
+  padding-left: var(--spacing-sm);
+}
+.schedule_title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.schedule_text {
+  font-family: var(--font-family-heading);
+  font-size: 1.1rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* dress code card */
+.dresscode {
+  width: 100%;
+  max-width: 26rem;
+  justify-self: center;
+  padding: calc(var(--spacing-xl) * 1.5) var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly; /* spreads the 3 groups when the card is tall */
+  gap: var(--spacing-xl);
+  text-align: center;
+  color: var(--color-primary);
+  border: 1px solid var(--color-hover);
+  outline: 1px solid color-mix(in srgb, var(--color-hover) 50%, transparent);
+  outline-offset: -0.6rem;
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--color-secondary) 92%, transparent),
+      color-mix(in srgb, var(--color-secondary) 92%, transparent)
+    ),
+    url("../images/home/hero-bg.png") center / cover;
+}
+.dresscode_label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.dresscode_value {
+  margin: 0.25rem 0 0;
+  font-size: clamp(2.2rem, 7vw, 2.8rem);
+  line-height: 1.1;
+}
+.dresscode_note {
+  max-width: 16rem;
+  margin: 0.5rem auto 0;
+  font-family: var(--font-family-heading);
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+/* >>> CHANGE YOUR WEDDING COLORS HERE (just these 4 lines) <<< */
+.palette {
+  --swatch-1: #0d1f39; /* navy */
+  --swatch-2: #5b7595; /* dusty blue */
+  --swatch-3: #e6d3a6; /* champagne */
+  --swatch-4: #faf8f3; /* ivory */
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin: var(--spacing-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.swatch {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 70%, transparent);
+}
+.swatch--1 {
+  background-color: var(--swatch-1);
+}
+.swatch--2 {
+  background-color: var(--swatch-2);
+}
+.swatch--3 {
+  background-color: var(--swatch-3);
+}
+.swatch--4 {
+  background-color: var(--swatch-4);
+}
+
+/* CEREMONY & RECEPTION */
+.venues_grid {
+  display: grid;
+  gap: calc(var(--spacing-xl) * 2) var(--spacing-xl);
+  max-width: 64rem;
+  margin-inline: auto;
+}
+.venue {
+  text-align: center;
+}
+.venue_icon {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 auto var(--spacing-md);
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(
+    --color-primary
+  ); /* cream badge, so white icon files blend in */
+}
+.venue_icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0.7rem;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.venue_type {
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.venue_name {
+  margin-top: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.venue_detail {
+  font-family: var(--font-family-heading);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+.venue_map {
+  position: relative;
+  display: block;
+  margin-top: var(--spacing-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-hover);
+  transition: transform 0.3s ease;
+}
+.venue_map:hover {
+  transform: translateY(-4px);
+}
+.venue_map img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.venue_map_label {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.75rem var(--spacing-md) 0.75rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+  background: linear-gradient(transparent, rgba(13, 31, 57, 0.85));
+}
+
+/* FAMILY */
+.family_grid {
+  display: grid;
+  gap: calc(var(--spacing-xl) * 2) var(--spacing-xl);
+  max-width: 64rem;
+  margin-inline: auto;
+}
+.family_title {
+  margin-bottom: var(--spacing-md);
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.family_photo {
+  margin: 0 0 var(--spacing-lg);
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--color-hover);
+}
+.family_photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.family_parents {
+  text-align: center;
+  font-family: var(--font-family-heading);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+.family_names {
+  text-align: center;
+  font-family: var(--font-family-heading);
+  font-size: 1.15rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+.family_siblings {
+  margin: var(--spacing-sm) 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font-family: var(--font-family-heading);
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+/* WEDDING PARTY */
+.party_grid {
+  display: grid;
+  gap: calc(var(--spacing-xl) * 2.5) var(--spacing-xl);
+  max-width: 64rem;
+  margin-inline: auto;
+}
+.party_side_title {
+  margin-bottom: var(--spacing-lg);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.party_featured {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-xl);
+  margin-bottom: calc(var(--spacing-xl) * 1.5);
+}
+.party_group_title {
+  margin-bottom: var(--spacing-lg);
+  font-family: var(--font-family-text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.party_group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-lg) var(--spacing-md);
+}
+.person {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+.person_photo {
+  width: min(100%, 11rem);
+  margin-inline: auto;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-hover);
+}
+.person--small .person_photo {
+  width: min(100%, 9rem);
+}
+.person_photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.person_role {
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.person_name {
+  margin-top: 0.15rem;
+  font-family: var(--font-family-heading);
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.2;
+}
+.person--small .person_name {
+  margin-top: 0.6rem;
+  font-size: 1.2rem;
+}
+.person_note {
+  font-family: var(--font-family-heading);
+  font-size: 1rem;
+  font-style: italic;
+  opacity: 0.75;
+}
+
+/* SPONSORS */
+.sponsors_block + .sponsors_block {
+  margin-top: calc(var(--spacing-xl) * 2.5);
+}
+.sponsors_grid {
+  display: grid;
+  gap: var(--spacing-xl);
+  max-width: 48rem;
+  margin-inline: auto;
+}
+.sponsors_side {
+  margin-bottom: var(--spacing-sm);
+  text-align: center;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+}
+.name_list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.name_list li {
+  padding: 0.15rem 0;
+  font-family: var(--font-family-heading);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+/* a long list that flows into columns, add as many names as you like */
+.name_list--flow {
+  max-width: 64rem;
+  margin-inline: auto;
+  columns: 1;
+  column-gap: var(--spacing-xl);
+}
+.name_list--flow li {
+  break-inside: avoid;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venue_map {
+    transition: none;
+  }
+  .venue_map:hover {
+    transform: none;
+  }
+}
+
+/* tiny line in the middle when two columns sit side by side (the line itself is in responsive.css) */
+.split {
+  position: relative;
+}

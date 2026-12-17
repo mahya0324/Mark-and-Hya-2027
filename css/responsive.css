@@ -242,3 +242,53 @@ MEDIA QUERIES */
     font-size: 0.95rem;
   }
 }
+
+/* =========================================================
+   WEDDING DAY PAGE (wider screens)
+   ========================================================= */
+@media (min-width: 40em) {
+  .name_list--flow {
+    columns: 2;
+  }
+}
+
+@media (min-width: 48em) {
+  .venues_grid,
+  .family_grid,
+  .party_grid,
+  .sponsors_grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* a short, faded line down the middle of every two-column block */
+  .split::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 8%;
+    bottom: 8%;
+    width: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      transparent,
+      currentColor 20%,
+      currentColor 80%,
+      transparent
+    );
+    opacity: 0.45;
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 64em) {
+  /* schedule on the left, dress code card on the right */
+  .glance_inner {
+    grid-template-columns: 1.4fr 1fr;
+  }
+  .schedule {
+    margin: 0;
+  }
+  .name_list--flow {
+    columns: 3;
+  }
+}
