@@ -43,8 +43,6 @@ section {
 .header__links a[aria-current="page"],
 .mobile-menu a[aria-current="page"] {
   color: var(--color-hover);
-  text-decoration: underline;
-  text-underline-offset: 1em;
 }
 
 /* So the menu and overlay position themselves relative to the header */

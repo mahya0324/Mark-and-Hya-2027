@@ -23,8 +23,8 @@ MEDIA QUERIES */
   }
 }
 
-@media (min-width: 992px) {
-  /* use your own hamburger breakpoint */
+@media (min-width: 64em) {
+  /* same breakpoint as .hide-for-mobile / .hide-for-desktop (1024px) */
   .navbar {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -61,7 +61,7 @@ MEDIA QUERIES */
   }
   .header__logo img {
     height: 48px; /* adjust until it feels right */
-    width: 48px; /* adjust until it feels right */
+    width: auto; /* keeps the logo's proportions */
   }
   .header__menu > span {
     width: 22px; /* was 26px */

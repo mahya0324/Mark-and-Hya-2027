@@ -328,11 +328,14 @@
 }
 .travel_grid {
   display: grid;
-  color: var(--color-primary);
-  text-decoration: none;
-  transition: transform 0.3s ease;
   grid-template-columns: 1fr;
   gap: var(--spacing-xl) var(--spacing-lg);
+}
+.travel_card {
+  display: block;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: transform 0.3s ease; /* on the card itself, so it eases back too */
 }
 .travel_card img {
   display: block;
@@ -344,7 +347,6 @@
 }
 .travel_card:hover {
   transform: translateY(-4px);
-  transition: transform 0.3s ease;
 }
 .travel_card:hover img {
   border-color: var(--color-hover); /* the thin frame brightens on hover */
@@ -461,15 +463,6 @@
   margin-top: var(--spacing-md);
   font-size: 0.8rem;
   opacity: 0.7;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .quicklink {
-    transition: none;
-  }
-  .quicklink:hover {
-    transform: none;
-  }
 }
 
 /* =========================================================
