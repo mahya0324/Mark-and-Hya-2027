@@ -292,3 +292,38 @@ MEDIA QUERIES */
     columns: 3;
   }
 }
+
+/* =========================================================
+   TRAVEL GUIDE PAGE (wider screens)
+   ========================================================= */
+@media (min-width: 40em) {
+  /* accommodation: 2 per row */
+  .stay_card {
+    flex-basis: calc((100% - var(--stay-gap)) / 2);
+  }
+}
+
+@media (min-width: 48em) {
+  .jump_grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .commute_grid,
+  .beach_inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .beach_inner {
+    gap: var(--spacing-xl) calc(var(--spacing-xl) * 2);
+  }
+}
+
+@media (min-width: 64em) {
+  /* map: text on the left, map on the right */
+  .map_inner {
+    grid-template-columns: 1fr 1.5fr;
+    gap: calc(var(--spacing-xl) * 2);
+  }
+  /* accommodation: 4 per row */
+  .stay_card {
+    flex-basis: calc((100% - 3 * var(--stay-gap)) / 4);
+  }
+}

@@ -1134,3 +1134,370 @@
 .split {
   position: relative;
 }
+
+/* =========================================================
+   TRAVEL GUIDE PAGE
+   (mobile-first; wider-screen rules live in responsive.css)
+   ========================================================= */
+
+/* the jump cards glide to their section */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* a script subtitle that sits right under its title */
+.section_subtitle--tight {
+  margin-bottom: 0;
+}
+
+/* BULLET LISTS: add a bullet by copying one <li>, nothing else to change */
+.tips {
+  margin: var(--spacing-md) 0 var(--spacing-lg);
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.tips li {
+  padding-left: 0.25rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.tips li + li {
+  margin-top: 0.5rem;
+}
+.tips li::marker {
+  color: var(--color-hover);
+}
+.band-light .tips li::marker {
+  color: var(--color-secondary);
+}
+
+/* BEFORE YOU TRAVEL: four jump cards */
+.jump_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+  max-width: 64rem;
+  margin-inline: auto;
+}
+.jump_card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-lg) var(--spacing-md);
+  text-align: center;
+  text-decoration: none;
+  background-color: color-mix(in srgb, var(--color-primary) 55%, white);
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 18%, transparent);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.jump_card:hover {
+  color: var(--color-secondary);
+  transform: translateY(-4px);
+  box-shadow: 0 0.5rem 1.25rem
+    color-mix(in srgb, var(--color-secondary) 14%, transparent);
+}
+.jump_icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: var(--spacing-sm);
+}
+.jump_title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.jump_text {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  opacity: 0.8;
+}
+
+/* INTERACTIVE MAP */
+.map_inner {
+  display: grid;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+.map_title {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.map_subtitle {
+  margin-top: 0.25rem;
+  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  line-height: 1.2;
+}
+.map_text .btn,
+.map_actions .btn {
+  display: inline-block;
+}
+.map_frame {
+  position: relative;
+  border: 1px solid var(--color-hover);
+  background-color: color-mix(in srgb, var(--color-secondary) 70%, black);
+}
+#travel-map {
+  width: 100%;
+  height: clamp(18rem, 60vw, 30rem);
+  font-family: var(--font-family-text);
+}
+.map_failed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg);
+  text-align: center;
+}
+.map_actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+}
+/* phone-only button that unlocks one-finger dragging */
+.map_toggle {
+  position: absolute;
+  left: var(--spacing-sm);
+  bottom: calc(var(--spacing-sm) + 1.25rem);
+  z-index: 1000;
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background-color: var(--color-secondary);
+  border: 1px solid var(--color-hover);
+  cursor: pointer;
+}
+/* the pins and popups, in your colors */
+.map_pin {
+  background: none;
+  border: 0;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 0;
+  color: var(--color-primary);
+  background-color: var(--color-secondary);
+  border: 1px solid var(--color-hover);
+}
+.leaflet-popup-tip {
+  background-color: var(--color-secondary);
+}
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--color-primary);
+}
+.map_popup > * {
+  display: block;
+}
+.map_popup_name {
+  font-family: var(--font-family-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.map_popup_note {
+  margin: 0.2rem 0 0.6rem;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+.leaflet-container a.map_popup_link {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-hover);
+}
+
+/* COMMUTE */
+.commute_grid {
+  display: grid;
+  gap: calc(var(--spacing-xl) * 2) var(--spacing-xl);
+  max-width: 64rem;
+  margin-inline: auto;
+}
+.commute_photo {
+  margin: 0 0 var(--spacing-lg);
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--color-hover);
+}
+.commute_photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.commute_title {
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.commute .tips {
+  max-width: 26rem;
+  margin-inline: auto;
+}
+.partners {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-md);
+}
+/* company cards: the name shows until a logo file exists, then the logo takes over */
+.partner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 9rem;
+  min-height: 3.5rem;
+  padding: 0.6rem 1.25rem;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  background-color: #fff;
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 15%, transparent);
+  transition: transform 0.3s ease;
+}
+.partner:hover {
+  color: var(--color-secondary);
+  transform: translateY(-3px);
+}
+.partner_logo {
+  display: block;
+  width: auto;
+  max-width: 8rem;
+  max-height: 2.25rem;
+}
+.partner_logo + .partner_name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ACCOMMODATION (cards wrap and re-center, so you can add more) */
+.stay_grid {
+  --stay-gap: var(--spacing-lg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--stay-gap);
+}
+.stay_card {
+  flex: 0 1 min(100%, 22rem);
+  display: block;
+  color: var(--color-secondary);
+  text-decoration: none;
+  background-color: var(--color-primary);
+  border: 1px solid var(--color-hover);
+  transition: transform 0.3s ease;
+}
+.stay_card:hover {
+  color: var(--color-secondary);
+  transform: translateY(-4px);
+}
+.stay_card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.stay_body {
+  padding: var(--spacing-md);
+  text-align: center;
+}
+.stay_name {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.stay_text {
+  margin-top: 0.25rem;
+  font-family: var(--font-family-heading);
+  font-size: 1.1rem;
+  font-style: italic;
+}
+.stay_distance {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* BEACH DAY */
+.beach_inner {
+  display: grid;
+  align-items: center;
+  gap: var(--spacing-xl);
+  max-width: 64rem;
+  margin-inline: auto;
+}
+.beach_photo {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--color-hover);
+}
+.beach_photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.beach_intro {
+  font-family: var(--font-family-heading);
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+}
+.beach_when {
+  margin: var(--spacing-sm) 0 var(--spacing-lg);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.beach_bring {
+  font-family: var(--font-family-text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.beach_text .tips {
+  max-width: 24rem;
+  margin-inline: auto;
+}
+.beach_text .btn {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jump_card,
+  .partner,
+  .stay_card {
+    transition: none;
+  }
+  .jump_card:hover,
+  .partner:hover,
+  .stay_card:hover {
+    transform: none;
+  }
+}

@@ -15,6 +15,13 @@
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/sections.css" />
     <link rel="stylesheet" href="../css/responsive.css" />
+    <!-- Map library (Leaflet) -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,6 +31,13 @@
     />
 
     <script src="../js/script.js" defer></script>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+      defer
+    ></script>
+    <script src="../js/travel-map.js" defer></script>
   </head>
 
   <body>
@@ -80,8 +94,8 @@
       </div>
 
       <div class="hero_text">
-        <p class="hero_eyebrow">THE TRIP OF A LIFE TIME</TIME></p>
-        <h1 class="hero_title">TRAVEL &amp; STAY</h1>
+        <p class="hero_eyebrow">GETTING THERE</p>
+        <h1 class="hero_title">TRAVEL GUIDE &amp; STAY</h1>
         <p class="script-font hero_tagline">Plan your trip to Iriga City</p>
 
         <div class="hero_divider" aria-hidden="true">
@@ -90,8 +104,426 @@
       </div>
     </section>
 
-    <main class="container">
-      <!-- Travel Guide &amp; Stay content goes here -->
+    <main>
+      <!-- BEFORE YOU TRAVEL: jump links to the sections below -->
+      <section id="before-you-travel" class="jumps band-light section--roomy">
+        <div class="container">
+          <h2 class="section_title section_title--tight">Before You Travel</h2>
+          <p class="script-font section_subtitle section_subtitle--tight">
+            Things to know before departure
+          </p>
+          <div class="section_divider section_divider--dark" aria-hidden="true">
+            <img src="../images/home/divider.png" alt="" />
+          </div>
+          <div class="jump_grid">
+            <a href="#map" class="jump_card">
+              <svg
+                class="jump_icon"
+                viewBox="0 0 48 48"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="24" cy="24" r="19" />
+                <path d="M31 17l-5 11-11 5 5-11z" />
+              </svg>
+              <h3 class="jump_title">Navigation</h3>
+              <p class="jump_text">
+                Use Waze or Google Maps for the best routes.
+              </p>
+            </a>
+            <a href="#commute" class="jump_card">
+              <svg
+                class="jump_icon"
+                viewBox="0 0 48 48"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M8 28l3-9a4 4 0 0 1 4-3h18a4 4 0 0 1 4 3l3 9" />
+                <rect x="6" y="28" width="36" height="9" rx="3" />
+                <circle cx="14" cy="37" r="3" />
+                <circle cx="34" cy="37" r="3" />
+              </svg>
+              <h3 class="jump_title">Commute</h3>
+              <p class="jump_text">Flights, buses and how long they take.</p>
+            </a>
+            <a href="#accommodations" class="jump_card">
+              <svg
+                class="jump_icon"
+                viewBox="0 0 48 48"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 12v28" />
+                <path d="M6 31h36v9" />
+                <path d="M42 31v-6a6 6 0 0 0-6-6H20v12" />
+                <circle cx="13" cy="24" r="3" />
+              </svg>
+              <h3 class="jump_title">Stay</h3>
+              <p class="jump_text">
+                Book accommodations early for peak season.
+              </p>
+            </a>
+            <a href="#beach-day" class="jump_card">
+              <svg
+                class="jump_icon"
+                viewBox="0 0 48 48"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="24" cy="17" r="6" />
+                <path d="M24 5v3M12 17H9M39 17h-3M15.5 8.5l2 2M32.5 8.5l-2 2" />
+                <path d="M6 29c3-3 6-3 9 0s6 3 9 0 6-3 9 0 6 3 9 0" />
+                <path d="M6 38c3-3 6-3 9 0s6 3 9 0 6-3 9 0 6 3 9 0" />
+              </svg>
+              <h3 class="jump_title">Beach Day</h3>
+              <p class="jump_text">Stay a little longer and enjoy the beach.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE MAP -->
+      <section id="map" class="travel_map band-dark section--roomy">
+        <div class="container">
+          <div class="map_inner">
+            <div class="map_text">
+              <h2 class="map_title">Interactive Map</h2>
+              <p class="script-font map_subtitle">
+                Things to know if you’re driving to Bicol
+              </p>
+              <!-- ADD A BULLET: copy a whole <li>...</li> line and paste it in this list -->
+              <ul class="tips">
+                <li>Duration: about 7 to 9 hours from Manila</li>
+                <!-- TODO: confirm -->
+                <li>Things to bring: ID, cash, snacks and a charged phone</li>
+                <li>
+                  Other reminder: check the weather and road conditions before
+                  you leave
+                </li>
+              </ul>
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=Iriga+City+Camarines+Sur"
+                data-map-link="ceremony"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-light"
+                >Open Map &rarr;</a
+              >
+            </div>
+
+            <div class="map_frame">
+              <div
+                id="travel-map"
+                role="region"
+                aria-label="Interactive map of the wedding venues, airport and bus terminal"
+              >
+                <noscript
+                  >Turn on JavaScript to see the map, or use the buttons
+                  below.</noscript
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="map_actions">
+            <a
+              href="https://www.google.com/maps/search/?api=1&amp;query=Iriga+City+Camarines+Sur"
+              data-map-link="ceremony"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-dark"
+              >Wedding Ceremony Venue</a
+            >
+            <a
+              href="https://www.google.com/maps/search/?api=1&amp;query=Iriga+City+Camarines+Sur"
+              data-map-link="reception"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-dark"
+              >Wedding Reception Venue</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- COMMUTE -->
+      <section id="commute" class="commute band-light section--roomy">
+        <div class="container">
+          <h2 class="section_title section_title--tight">Commute</h2>
+          <div class="section_divider section_divider--dark" aria-hidden="true">
+            <img src="../images/home/divider.png" alt="" />
+          </div>
+          <div class="commute_grid split">
+            <article id="flight" class="commute_card">
+              <figure class="commute_photo">
+                <img
+                  src="../images/placeholder/ph_travel.jpg"
+                  alt="Air travel"
+                  loading="lazy"
+                />
+              </figure>
+              <h3 class="commute_title">Air Travel</h3>
+              <!-- ADD A BULLET: copy a whole <li>...</li> line -->
+              <ul class="tips">
+                <li>Fly to Legazpi City (LGP)</li>
+                <!-- TODO: confirm the airport -->
+                <li>Flight time: about 1 hour from Manila</li>
+                <li>
+                  From the airport: about 1.5 hours by van or car to Iriga City
+                </li>
+                <!-- TODO: confirm -->
+                <li>Options: Philippine Airlines, Cebu Pacific</li>
+              </ul>
+              <div class="partners">
+                <!-- TODO: link to the company's own website or booking page -->
+                <a
+                  class="partner"
+                  href="https://www.google.com/search?q=Philippine+Airlines+book+flight"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <!-- LOGO: save your PNG as images/partners/philippine-airlines.png and it replaces the name automatically -->
+                  <img
+                    class="partner_logo"
+                    src="../images/partners/philippine-airlines.png"
+                    alt=""
+                    onerror="this.remove()"
+                  />
+                  <span class="partner_name">Philippine Airlines</span>
+                </a>
+                <!-- TODO: link to the company's own website or booking page -->
+                <a
+                  class="partner"
+                  href="https://www.google.com/search?q=Cebu+Pacific+book+flight"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <!-- LOGO: save your PNG as images/partners/cebu-pacific.png and it replaces the name automatically -->
+                  <img
+                    class="partner_logo"
+                    src="../images/partners/cebu-pacific.png"
+                    alt=""
+                    onerror="this.remove()"
+                  />
+                  <span class="partner_name">Cebu Pacific</span>
+                </a>
+              </div>
+            </article>
+
+            <article id="transportation" class="commute_card">
+              <figure class="commute_photo">
+                <img
+                  src="../images/placeholder/ph_bicol.jpg"
+                  alt="Land travel"
+                  loading="lazy"
+                />
+              </figure>
+              <h3 class="commute_title">Land Travel</h3>
+              <!-- ADD A BULLET: copy a whole <li>...</li> line -->
+              <ul class="tips">
+                <li>Take a bus to Iriga City</li>
+                <!-- TODO: confirm the drop-off -->
+                <li>Travel time: about 8 to 10 hours from Manila</li>
+                <!-- TODO: confirm -->
+                <li>Drop-off: Iriga Bus Terminal</li>
+                <li>Options: Bicol Isarog, DLTB, ALPS</li>
+              </ul>
+              <div class="partners">
+                <!-- TODO: link to the company's own website or booking page -->
+                <a
+                  class="partner"
+                  href="https://www.google.com/search?q=Bicol+Isarog+bus+booking"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <!-- LOGO: save your PNG as images/partners/bicol-isarog.png and it replaces the name automatically -->
+                  <img
+                    class="partner_logo"
+                    src="../images/partners/bicol-isarog.png"
+                    alt=""
+                    onerror="this.remove()"
+                  />
+                  <span class="partner_name">Bicol Isarog</span>
+                </a>
+                <!-- TODO: link to the company's own website or booking page -->
+                <a
+                  class="partner"
+                  href="https://www.google.com/search?q=DLTB+bus+booking"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <!-- LOGO: save your PNG as images/partners/dltb.png and it replaces the name automatically -->
+                  <img
+                    class="partner_logo"
+                    src="../images/partners/dltb.png"
+                    alt=""
+                    onerror="this.remove()"
+                  />
+                  <span class="partner_name">DLTB</span>
+                </a>
+                <!-- TODO: link to the company's own website or booking page -->
+                <a
+                  class="partner"
+                  href="https://www.google.com/search?q=ALPS+bus+booking"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <!-- LOGO: save your PNG as images/partners/alps.png and it replaces the name automatically -->
+                  <img
+                    class="partner_logo"
+                    src="../images/partners/alps.png"
+                    alt=""
+                    onerror="this.remove()"
+                  />
+                  <span class="partner_name">ALPS</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACCOMMODATION -->
+      <section
+        id="accommodations"
+        class="accommodation band-dark section--roomy"
+      >
+        <div class="container">
+          <h2 class="section_title section_title--tight">Accommodation</h2>
+          <div class="section_divider" aria-hidden="true">
+            <img src="../images/home/divider.png" alt="" />
+          </div>
+          <!-- ADD A HOTEL: copy a whole <a class="stay_card"> ... </a> block, the cards re-center by themselves -->
+          <div class="stay_grid">
+            <!-- TODO: paste the hotel's website in href -->
+            <a class="stay_card" href="#" target="_blank" rel="noopener">
+              <img
+                src="../images/placeholder/ph_album.jpg"
+                alt="Beachfront Resort"
+                loading="lazy"
+              />
+              <div class="stay_body">
+                <h3 class="stay_name">Beachfront Resort</h3>
+                <p class="stay_text">Relax by the shore</p>
+                <p class="stay_distance">10 min to the reception</p>
+              </div>
+            </a>
+            <!-- TODO: paste the hotel's website in href -->
+            <a class="stay_card" href="#" target="_blank" rel="noopener">
+              <img
+                src="../images/placeholder/ph_gift.jpg"
+                alt="Mid-Range Hotel"
+                loading="lazy"
+              />
+              <div class="stay_body">
+                <h3 class="stay_name">Mid-Range Hotel</h3>
+                <p class="stay_text">Comfortable stays for every traveler</p>
+                <p class="stay_distance">5 min to the ceremony</p>
+              </div>
+            </a>
+            <!-- TODO: paste the hotel's website in href -->
+            <a class="stay_card" href="#" target="_blank" rel="noopener">
+              <img
+                src="../images/placeholder/ph_rsvp.jpg"
+                alt="Budget Stay"
+                loading="lazy"
+              />
+              <div class="stay_body">
+                <h3 class="stay_name">Budget Stay</h3>
+                <p class="stay_text">Affordable and cozy options</p>
+                <p class="stay_distance">15 min to the ceremony</p>
+              </div>
+            </a>
+            <!-- TODO: paste the hotel's website in href -->
+            <a class="stay_card" href="#" target="_blank" rel="noopener">
+              <img
+                src="../images/placeholder/ph_wedding_day.jpg"
+                alt="Local Homestay"
+                loading="lazy"
+              />
+              <div class="stay_body">
+                <h3 class="stay_name">Local Homestay</h3>
+                <p class="stay_text">A warm, local welcome</p>
+                <p class="stay_distance">10 min to the ceremony</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- BEACH DAY -->
+      <section id="beach-day" class="beach band-light section--roomy">
+        <div class="container">
+          <h2 class="section_title section_title--tight">Beach Day</h2>
+          <p class="script-font section_subtitle section_subtitle--tight">
+            Stay a little longer and spend a day by the sea with us
+          </p>
+          <div class="section_divider section_divider--dark" aria-hidden="true">
+            <img src="../images/home/divider.png" alt="" />
+          </div>
+          <div class="beach_inner">
+            <figure class="beach_photo">
+              <img
+                src="../images/placeholder/ph_faqs.jpg"
+                alt="The beach at the reception resort"
+                loading="lazy"
+              />
+            </figure>
+            <div class="beach_text">
+              <p class="beach_intro">
+                After the wedding reception, guests are welcome to stay at the
+                resort overnight and enjoy a relaxing beach day the next
+                morning, until the afternoon.
+              </p>
+              <p class="beach_when">
+                March 25, 2027 &bull; Until the afternoon
+              </p>
+              <!-- TODO: confirm the date and time -->
+              <h3 class="beach_bring">What to bring</h3>
+              <!-- ADD A BULLET: copy a whole <li>...</li> line -->
+              <ul class="tips">
+                <li>Swimwear and a change of clothes</li>
+                <li>Sunscreen and a hat</li>
+                <li>A towel and flip-flops</li>
+                <li>Cash for any entrance or activity fees</li>
+                <li>A waterproof pouch for your phone</li>
+                <li>Water and a few snacks</li>
+              </ul>
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=Iriga+City+Camarines+Sur"
+                data-map-link="reception"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-dark"
+                >View the Resort on Google Maps</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="footer">
+      <img src="../images/logo.png" alt="MH" class="footer_logo" />
+      <p class="footer_date">March 24, 2027 &bull; Iriga City, Camarines Sur</p>
+      <p class="footer_thanks">Thank you for being a part of our story</p>
+      <p class="footer_credit">Made with love by the groom &amp; bride</p>
+    </footer>
   </body>
 </html>
