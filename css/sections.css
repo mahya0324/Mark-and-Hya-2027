@@ -109,10 +109,10 @@
   color: var(--color-secondary);
   background:
     linear-gradient(
-      color-mix(in srgb, var(--color-primary) 94%, transparent),
-      color-mix(in srgb, var(--color-primary) 94%, transparent)
+      color-mix(in srgb, var(--color-primary) 50%, transparent),
+      color-mix(in srgb, var(--color-primary) 50%, transparent)
     ),
-    url("../images/home/hero-bg.png") center / cover;
+    url("../images/home/white-bg.png") center / cover;
 }
 .band-light a {
   color: var(--color-secondary);
@@ -218,10 +218,10 @@
   text-align: center;
   background:
     linear-gradient(
-      color-mix(in srgb, var(--color-secondary) 92%, transparent),
-      color-mix(in srgb, var(--color-secondary) 92%, transparent)
+      color-mix(in srgb, var(--color-secondary) 75%, transparent),
+      color-mix(in srgb, var(--color-secondary) 75%, transparent)
     ),
-    url("../images/home/hero-bg.png") center / cover;
+    url("../images/home/navy-hya.png") center / cover;
 }
 .story_text {
   width: 100%;
@@ -475,10 +475,10 @@
   color: var(--color-primary);
   background:
     linear-gradient(
-      color-mix(in srgb, var(--color-secondary) 92%, transparent),
-      color-mix(in srgb, var(--color-secondary) 92%, transparent)
+      color-mix(in srgb, var(--color-secondary) 75%, transparent),
+      color-mix(in srgb, var(--color-secondary) 75%, transparent)
     ),
-    url("../images/home/hero-bg.png") center / cover;
+    url("../images/home/sunset-bg.png") center / cover;
 }
 .section--roomy {
   padding: calc(var(--spacing-xl) * 1.75) 0;
