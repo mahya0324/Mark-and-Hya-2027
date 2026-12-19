@@ -327,3 +327,34 @@ MEDIA QUERIES */
     flex-basis: calc((100% - 3 * var(--stay-gap)) / 4);
   }
 }
+
+/* =========================================================
+   BICOL EXPERIENCE PAGE (wider screens)
+   ========================================================= */
+@media (min-width: 40em) {
+  /* beaches and activities: 2 per row */
+  .place_grid > .place {
+    flex-basis: calc((100% - var(--place-gap)) / 2);
+  }
+}
+
+@media (min-width: 64em) {
+  /* beaches and activities: 3 per row */
+  .place_grid > .place {
+    flex-basis: calc((100% - 2 * var(--place-gap)) / 3);
+  }
+}
+
+@media (min-width: 75em) {
+  /* Legazpi Tour: all 7 fit in one row, so no more swiping */
+  .tour_row {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+  .tour_item {
+    flex: 0 0 9.5rem;
+  }
+}

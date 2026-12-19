@@ -1283,16 +1283,16 @@
   background: none;
   border: 0;
 }
-.leaflet-popup-content-wrapper {
+.leaflet-container .leaflet-popup-content-wrapper {
   border-radius: 0;
   color: var(--color-primary);
   background-color: var(--color-secondary);
   border: 1px solid var(--color-hover);
 }
-.leaflet-popup-tip {
+.leaflet-container .leaflet-popup-tip {
   background-color: var(--color-secondary);
 }
-.leaflet-container a.leaflet-popup-close-button {
+.leaflet-container .leaflet-popup a.leaflet-popup-close-button {
   color: var(--color-primary);
 }
 .map_popup > * {
@@ -1498,6 +1498,201 @@
   .jump_card:hover,
   .partner:hover,
   .stay_card:hover {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   BICOL EXPERIENCE PAGE
+   (mobile-first; wider-screen rules live in responsive.css)
+   ========================================================= */
+
+/* a subtitle that wraps onto 2 lines (phones) needs a little more room above the divider */
+.section_subtitle--tight + .section_divider {
+  --divider-pull: 0.5rem;
+}
+
+/* PLACE CARDS: Other Beaches, Other Activities and Legazpi Tour.
+   Photo with a "View on Google Maps" label, the name and distance underneath. */
+.place_grid {
+  --place-gap: var(--spacing-lg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* extra cards you add re-center by themselves */
+  gap: calc(var(--spacing-xl) * 1.5) var(--place-gap);
+  max-width: 64rem;
+  margin-inline: auto;
+}
+.place_grid > .place {
+  flex: 0 1 min(100%, 20rem);
+}
+.place {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+.place:hover {
+  color: inherit;
+  transform: translateY(-4px);
+}
+.place_photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--color-hover);
+}
+.place_photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.place_map {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.75rem var(--spacing-sm) 0.6rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background: linear-gradient(transparent, rgba(13, 31, 57, 0.85));
+}
+.place_name {
+  display: block;
+  margin-top: var(--spacing-md);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+}
+.place_distance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  text-align: center;
+  opacity: 0.85;
+}
+/* the little pin before the distance */
+.place_distance::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.7rem;
+  height: 1rem;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 22'%3E%3Cpath fill-rule='evenodd' d='M8 0C3.6 0 0 3.5 0 7.8 0 13.4 8 22 8 22s8-8.6 8-14.2C16 3.5 12.4 0 8 0zm0 10.6a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 22'%3E%3Cpath fill-rule='evenodd' d='M8 0C3.6 0 0 3.5 0 7.8 0 13.4 8 22 8 22s8-8.6 8-14.2C16 3.5 12.4 0 8 0zm0 10.6a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+/* smaller version for the Legazpi Tour row */
+.place--small .place_map {
+  padding-top: 1.25rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+}
+.place--small .place_name {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+.place--small .place_distance {
+  font-size: 0.75rem;
+}
+
+/* TO ALBAY: text + route map (the grid and map frame are the Travel page's .map_inner / .map_frame) */
+.route_eyebrow {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.route_title {
+  margin-top: 0.35rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.route_time {
+  margin-top: var(--spacing-lg);
+}
+.route_via {
+  margin: 0.25rem 0 var(--spacing-lg);
+  font-family: var(--font-family-heading);
+  font-size: 1.05rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+#route-map {
+  width: 100%;
+  height: clamp(20rem, 70vw, 26rem);
+  font-family: var(--font-family-text);
+}
+/* city names on the pins and the travel-time badge */
+.leaflet-tooltip.route_label {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background-color: var(--color-secondary);
+  border: 1px solid var(--color-hover);
+  border-radius: 0;
+  box-shadow: none;
+}
+.leaflet-tooltip-top.route_label::before {
+  border-top-color: var(--color-secondary);
+}
+.route_badge {
+  background: none;
+  border: 0;
+}
+.route_badge_text {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-secondary);
+  background-color: var(--color-primary);
+  border: 1px solid var(--color-secondary);
+}
+
+/* LEGAZPI TOUR: a swipe row on phones and tablets (same idea as the Our Story photo strips) */
+.tour_row {
+  display: flex;
+  gap: var(--spacing-md);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--spacing-md);
+  scrollbar-width: thin;
+  list-style: none;
+  margin: 0 calc(var(--spacing-md) * -1); /* the row touches the screen edges */
+  padding: 0 var(--spacing-md) var(--spacing-sm);
+}
+.tour_item {
+  flex: 0 0 min(60%, 13rem); /* the next place peeks in, hinting that you can swipe */
+  scroll-snap-align: start;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .place {
+    transition: none;
+  }
+  .place:hover {
     transform: none;
   }
 }
