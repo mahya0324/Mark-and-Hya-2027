@@ -475,8 +475,8 @@
   color: var(--color-primary);
   background:
     linear-gradient(
-      color-mix(in srgb, var(--color-secondary) 75%, transparent),
-      color-mix(in srgb, var(--color-secondary) 75%, transparent)
+      color-mix(in srgb, var(--color-secondary) 85%, transparent),
+      color-mix(in srgb, var(--color-secondary) 85%, transparent)
     ),
     url("../images/home/sunset-bg.png") center / cover;
 }
