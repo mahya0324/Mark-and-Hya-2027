@@ -1924,3 +1924,278 @@
   line-height: 1.5;
   text-wrap: balance;
 }
+
+/* =========================================================
+   ALBUM PAGE
+   (mobile-first; wider-screen rules live in responsive.css)
+   ========================================================= */
+
+/* anything with the hidden attribute really disappears */
+[hidden] {
+  display: none !important;
+}
+
+/* INTRO + YEAR FILTER */
+.album_intro {
+  max-width: 40rem;
+  margin: 0 auto var(--spacing-xl);
+  font-family: var(--font-family-heading);
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+.filter {
+  display: flex;
+  flex-wrap: wrap; /* on phones the 4 buttons make a 2 x 2 grid */
+  justify-content: center;
+  gap: var(--spacing-sm);
+}
+.filter_btn {
+  flex: 1 1 calc(50% - var(--spacing-sm));
+  padding: 0.8rem 1rem;
+  font: inherit;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  background-color: transparent;
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 30%, transparent);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.filter_btn:hover {
+  background-color: color-mix(in srgb, var(--color-secondary) 8%, transparent);
+}
+.filter_btn.is-active {
+  color: var(--color-primary);
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+.wall_status {
+  margin: var(--spacing-md) 0 var(--spacing-lg);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+  opacity: 0.75;
+}
+
+/* THE PHOTO WALL
+   Without JavaScript it is plain CSS columns. With JavaScript (album.js adds .is-masonry)
+   it becomes a grid where the photos pack neatly and never jump when more are added. */
+.wall {
+  --wall-cols: 2; /* 2 on phones, 3 on tablets and laptops, 4 on big screens (responsive.css) */
+  --wall-gap: var(--spacing-sm);
+  columns: var(--wall-cols);
+  column-gap: var(--wall-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wall_item {
+  display: block;
+  margin: 0 0 var(--wall-gap);
+  break-inside: avoid;
+}
+.wall.is-masonry {
+  display: grid;
+  columns: auto;
+  grid-template-columns: repeat(var(--wall-cols), minmax(0, 1fr));
+  grid-auto-rows: 8px;
+  grid-auto-flow: row dense;
+  row-gap: 0;
+}
+.wall.is-masonry .wall_item {
+  margin: 0;
+  align-self: start;
+}
+.wall_link {
+  display: block;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--color-secondary) 10%, transparent);
+}
+.wall_link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.4s ease;
+}
+.wall_link:hover img {
+  transform: scale(1.04);
+}
+.wall_link:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+.wall_empty {
+  padding: var(--spacing-xl) 0;
+  font-family: var(--font-family-heading);
+  font-size: 1.5rem;
+  font-style: italic;
+  text-align: center;
+}
+.wall_more {
+  margin-top: var(--spacing-xl);
+  text-align: center;
+}
+
+/* THE WEDDING COLLECTION BAND */
+.collection_inner {
+  display: grid;
+  align-items: center;
+  gap: var(--spacing-xl);
+  max-width: 64rem;
+  margin-inline: auto;
+}
+.collection_photo {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--color-hover);
+}
+.collection_photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.collection_text {
+  text-align: center;
+}
+.collection_eyebrow {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.collection_title {
+  margin-top: 0.35rem;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+.collection_copy {
+  max-width: 28rem;
+  margin: var(--spacing-md) auto var(--spacing-lg);
+  font-family: var(--font-family-heading);
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+.collection_text .btn {
+  display: inline-block;
+}
+/* a button that is not clickable yet ("Coming soon") */
+.btn.is-disabled,
+.btn.is-disabled:hover {
+  background-color: transparent;
+  color: var(--color-primary);
+  transform: none;
+  cursor: default;
+  opacity: 0.7;
+}
+
+/* CLOSING LINE */
+.album_closing {
+  font-family: var(--font-family-heading);
+  font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+  font-style: italic;
+  text-align: center;
+}
+
+/* THE PHOTO VIEWER (opens when you tap a photo) */
+.lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--color-primary);
+  background-color: rgba(8, 16, 30, 0.96);
+}
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox_figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 4rem var(--spacing-sm) 3rem;
+}
+.lightbox_img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: opacity 0.2s ease;
+}
+.lightbox_img.is-loading {
+  opacity: 0.35;
+}
+.lightbox_close,
+.lightbox_nav {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 0 0.2rem;
+  font: inherit;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--color-primary);
+  background-color: color-mix(in srgb, var(--color-secondary) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-hover) 60%, transparent);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.lightbox_close:hover,
+.lightbox_nav:hover {
+  color: var(--color-secondary);
+  background-color: var(--color-hover);
+}
+.lightbox_close {
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+}
+.lightbox_prev,
+.lightbox_next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.lightbox_prev {
+  left: var(--spacing-sm);
+}
+.lightbox_next {
+  right: var(--spacing-sm);
+}
+.lightbox_count {
+  position: absolute;
+  right: 0;
+  bottom: var(--spacing-md);
+  left: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall_link img,
+  .lightbox_img,
+  .filter_btn {
+    transition: none;
+  }
+  .wall_link:hover img {
+    transform: none;
+  }
+}

@@ -379,3 +379,30 @@ MEDIA QUERIES */
     margin-inline: 0;
   }
 }
+
+/* =========================================================
+   ALBUM PAGE (wider screens)
+   ========================================================= */
+@media (min-width: 48em) {
+  /* 3 photo columns, and the year buttons sit in one row */
+  .wall {
+    --wall-cols: 3;
+    --wall-gap: var(--spacing-md);
+  }
+  .filter_btn {
+    flex: 0 0 auto;
+    min-width: 10rem;
+  }
+  /* wedding collection: photo on the left, text on the right */
+  .collection_inner {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-xl) calc(var(--spacing-xl) * 2);
+  }
+}
+
+@media (min-width: 87.5em) {
+  /* 4 photo columns on big screens */
+  .wall {
+    --wall-cols: 4;
+  }
+}

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Album photo helper</title>
+    <style>
+      :root { --navy: #0d1f39; --cream: #faf8f3; --gold: #d9c5a1; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.55; color: var(--navy); background: var(--cream); }
+      main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      h1 { margin: 0 0 0.25rem; font-family: Georgia, serif; font-weight: 500; }
+      h2 { margin: 2rem 0 0.5rem; font-size: 1.1rem; }
+      .lead { margin: 0 0 1.5rem; opacity: 0.8; }
+      .card { padding: 1.25rem; background: #fff; border: 1px solid rgba(13, 31, 57, 0.2); }
+      label { display: block; margin-top: 1rem; font-weight: 600; }
+      label small { font-weight: 400; opacity: 0.75; }
+      input, select, textarea { width: 100%; padding: 0.6rem; font: inherit; border: 1px solid rgba(13, 31, 57, 0.35); background: var(--cream); }
+      .row { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+      button { margin-top: 1.25rem; padding: 0.8rem 1.4rem; font: inherit; font-weight: 600; color: var(--cream); background: var(--navy); border: 1px solid var(--navy); cursor: pointer; }
+      button:hover:not(:disabled) { background: var(--gold); color: var(--navy); }
+      button:disabled { opacity: 0.5; cursor: not-allowed; }
+      #progress { margin-top: 1rem; font-weight: 600; }
+      #log { max-height: 14rem; margin: 0.5rem 0 0; padding-left: 1.2rem; overflow: auto; font-size: 0.9rem; }
+      #log .skip { color: #a11; }
+      textarea { min-height: 12rem; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; }
+      ol.steps li { margin-bottom: 0.4rem; }
+      #results[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Album photo helper</h1>
+      <p class="lead">Pick your photos, and this page shrinks them for the website and writes the HTML for you. Your photos never leave your computer.</p>
+
+      <div class="card">
+        <label for="files">1. Choose your photos <small>(you can select many at once, JPG or PNG)</small></label>
+        <input id="files" type="file" accept="image/*" multiple />
+
+        <div class="row">
+          <div>
+            <label for="year">2. Year of these photos</label>
+            <select id="year">
+              <option>2024</option><option>2025</option><option selected>2026</option><option>2027</option>
+            </select>
+          </div>
+          <div>
+            <label for="start">3. First photo number <small>(if you already added 30 from this year, type 31)</small></label>
+            <input id="start" type="number" min="1" value="1" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="fullw">Big photo width <small>(pixels)</small></label>
+            <input id="fullw" type="number" min="800" max="3000" value="1600" />
+          </div>
+          <div>
+            <label for="thumbw">Small photo width <small>(pixels)</small></label>
+            <input id="thumbw" type="number" min="300" max="1200" value="800" />
+          </div>
+          <div>
+            <label for="quality">Quality <small>(0.5 to 0.95)</small></label>
+            <input id="quality" type="number" min="0.5" max="0.95" step="0.01" value="0.82" />
+          </div>
+        </div>
+
+        <button id="go" type="button" disabled>Make my photos</button>
+        <div id="progress" aria-live="polite"></div>
+        <ul id="log"></ul>
+      </div>
+
+      <div id="results" hidden>
+        <h2>4. Download the resized photos</h2>
+        <p>One ZIP file with two folders inside: <code>thumbs</code> (small, for the wall) and <code>full</code> (big, for the viewer).</p>
+        <button id="zip" type="button">Download ZIP</button>
+
+        <h2>5. Copy the HTML</h2>
+        <textarea id="html" readonly></textarea>
+        <button id="copy" type="button">Copy the HTML</button>
+
+        <h2>6. Put them on the website</h2>
+        <ol class="steps">
+          <li>Unzip the file. Move the <b>thumbs</b> and <b>full</b> folders into your website's <code>images/album/</code> folder (if the folders already exist, merge them, nothing gets overwritten because the numbers continue).</li>
+          <li>Open <code>pages/album.html</code>. Inside <code>&lt;ul class="wall" id="wall"&gt;</code>, paste the copied lines (delete the placeholder photos the first time).</li>
+          <li>Save, and refresh the album page. The year tab and "Show more" work by themselves.</li>
+        </ol>
+      </div>
+    </main>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const files = $("files"), go = $("go"), progress = $("progress"), log = $("log");
+      let zipFiles = [], htmlLines = [], zipName = "album-photos.zip";
+
+      files.addEventListener("change", () => (go.disabled = !files.files.length));
+
+      /* ---- a tiny ZIP maker (no libraries, photos are stored as they are) ---- */
+      const CRC_TABLE = (() => {
+        const t = new Uint32Array(256);
+        for (let n = 0; n < 256; n++) {
+          let c = n;
+          for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+          t[n] = c >>> 0;
+        }
+        return t;
+      })();
+      function crc32(buf) {
+        let crc = 0xffffffff;
+        for (let i = 0; i < buf.length; i++) crc = CRC_TABLE[(crc ^ buf[i]) & 0xff] ^ (crc >>> 8);
+        return (crc ^ 0xffffffff) >>> 0;
+      }
+      function makeZip(list) {
+        const enc = new TextEncoder(), chunks = [], central = [];
+        let offset = 0;
+        const d = new Date();
+        const time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+        const date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+        list.forEach((f) => {
+          const name = enc.encode(f.name), crc = crc32(f.data), size = f.data.length;
+          const l = new DataView(new ArrayBuffer(30));
+          l.setUint32(0, 0x04034b50, true); l.setUint16(4, 20, true); l.setUint16(6, 0x0800, true);
+          l.setUint16(8, 0, true); l.setUint16(10, time, true); l.setUint16(12, date, true);
+          l.setUint32(14, crc, true); l.setUint32(18, size, true); l.setUint32(22, size, true);
+          l.setUint16(26, name.length, true); l.setUint16(28, 0, true);
+          chunks.push(new Uint8Array(l.buffer), name, f.data);
+          const c = new DataView(new ArrayBuffer(46));
+          c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+          c.setUint16(10, 0, true); c.setUint16(12, time, true); c.setUint16(14, date, true);
+          c.setUint32(16, crc, true); c.setUint32(20, size, true); c.setUint32(24, size, true);
+          c.setUint16(28, name.length, true); c.setUint32(42, offset, true);
+          central.push(new Uint8Array(c.buffer), name);
+          offset += 30 + name.length + size;
+        });
+        const cdSize = central.reduce((n, c) => n + c.length, 0);
+        const e = new DataView(new ArrayBuffer(22));
+        e.setUint32(0, 0x06054b50, true); e.setUint16(8, list.length, true); e.setUint16(10, list.length, true);
+        e.setUint32(12, cdSize, true); e.setUint32(16, offset, true);
+        return new Blob([...chunks, ...central, new Uint8Array(e.buffer)], { type: "application/zip" });
+      }
+
+      /* ---- shrink one photo to a JPG ---- */
+      async function toJpeg(bitmap, maxWidth, quality) {
+        const scale = Math.min(1, maxWidth / bitmap.width); // never makes a small photo bigger
+        const w = Math.round(bitmap.width * scale), h = Math.round(bitmap.height * scale);
+        const canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingQuality = "high";
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(bitmap, 0, 0, w, h);
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+        if (!blob) throw new Error("could not make a JPG");
+        return { w, h, data: new Uint8Array(await blob.arrayBuffer()) };
+      }
+      async function open(file) {
+        try { return await createImageBitmap(file, { imageOrientation: "from-image" }); }
+        catch (e) { return await createImageBitmap(file); }
+      }
+
+      go.addEventListener("click", async () => {
+        const list = Array.from(files.files).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+        const year = $("year").value, start = Math.max(1, parseInt($("start").value, 10) || 1);
+        const fullW = parseInt($("fullw").value, 10) || 1600, thumbW = parseInt($("thumbw").value, 10) || 800;
+        const quality = Math.min(0.95, Math.max(0.5, parseFloat($("quality").value) || 0.82));
+
+        go.disabled = true; log.innerHTML = ""; $("results").hidden = true;
+        zipFiles = []; htmlLines = [];
+        let number = start, skipped = 0, bytes = 0;
+
+        for (let i = 0; i < list.length; i++) {
+          progress.textContent = "Working on photo " + (i + 1) + " of " + list.length + "...";
+          await new Promise((r) => setTimeout(r)); // lets the page update
+          try {
+            const bitmap = await open(list[i]);
+            const name = year + "-" + String(number).padStart(3, "0") + ".jpg";
+            const full = await toJpeg(bitmap, fullW, quality);
+            const thumb = await toJpeg(bitmap, thumbW, quality);
+            bitmap.close();
+            zipFiles.push({ name: "full/" + name, data: full.data }, { name: "thumbs/" + name, data: thumb.data });
+            htmlLines.push(
+              '            <li class="wall_item" data-year="' + year + '"><a class="wall_link" href="../images/album/full/' + name +
+              '"><img src="../images/album/thumbs/' + name + '" width="' + thumb.w + '" height="' + thumb.h +
+              '" alt="Mark and Hya in ' + year + '" loading="lazy" decoding="async" /></a></li>'
+            );
+            bytes += full.data.length + thumb.data.length;
+            const li = document.createElement("li");
+            li.textContent = list[i].name + "  →  " + name + "  (" + full.w + "×" + full.h + ", " + Math.round(full.data.length / 1024) + " KB)";
+            log.appendChild(li);
+            number++;
+          } catch (error) {
+            skipped++;
+            const li = document.createElement("li");
+            li.className = "skip";
+            li.textContent = list[i].name + "  →  skipped (this file could not be read as a photo)";
+            log.appendChild(li);
+          }
+        }
+
+        const made = htmlLines.length;
+        progress.textContent = "Done! " + made + " photo" + (made === 1 ? "" : "s") + " ready (" + (bytes / 1048576).toFixed(1) + " MB in total)" + (skipped ? ", " + skipped + " skipped." : ".");
+        go.disabled = false;
+        if (!made) return;
+        zipName = "album-" + year + "-photos.zip";
+        $("html").value = htmlLines.join("\n");
+        $("results").hidden = false;
+      });
+
+      $("zip").addEventListener("click", () => {
+        const url = URL.createObjectURL(makeZip(zipFiles));
+        const a = document.createElement("a");
+        a.href = url; a.download = zipName;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      });
+      $("copy").addEventListener("click", async () => {
+        const box = $("html");
+        box.select();
+        try { await navigator.clipboard.writeText(box.value); } catch (e) { document.execCommand("copy"); }
+        $("copy").textContent = "Copied!";
+        setTimeout(() => ($("copy").textContent = "Copy the HTML"), 2000);
+      });
+    </script>
+  </body>
+</html>

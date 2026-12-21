@@ -21,6 +21,7 @@
     />
 
     <script src="../js/script.js" defer></script>
+    <script src="../js/album.js" defer></script>
   </head>
 
   <body>
@@ -83,8 +84,246 @@
       </div>
     </section>
 
-    <main class="container">
-      <!-- Album content goes here -->
+    <main>
+      <!-- PHOTO WALL -->
+      <section id="album-gallery" class="gallery band-light section--roomy">
+        <div class="container">
+          <h2 class="visually-hidden">Photo album</h2>
+          <p class="album_intro">
+            A collection of moments we’ll hold close, and memories we’re happy
+            to share.
+          </p>
+
+          <!-- ADD A NEW YEAR TAB (for example 2027): copy one <button> line, change data-filter and the text,
+               then give its photos data-year="2027" -->
+          <div class="filter" role="group" aria-label="Show photos from a year">
+            <button
+              type="button"
+              class="filter_btn is-active"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              All Photos
+            </button>
+            <button
+              type="button"
+              class="filter_btn"
+              data-filter="2024"
+              aria-pressed="false"
+            >
+              2024
+            </button>
+            <button
+              type="button"
+              class="filter_btn"
+              data-filter="2025"
+              aria-pressed="false"
+            >
+              2025
+            </button>
+            <button
+              type="button"
+              class="filter_btn"
+              data-filter="2026"
+              aria-pressed="false"
+            >
+              2026
+            </button>
+          </div>
+          <p class="wall_status" id="wall-status" aria-live="polite"></p>
+
+          <!-- ADD PHOTOS: open tools/album-prep.html in your browser (double-click it), pick your photos and the year,
+               and it resizes them and writes the lines for you. Paste those lines inside this list.
+               DELETE the 12 placeholder photos below when you add your real ones. -->
+          <ul class="wall" id="wall">
+            <li class="wall_item" data-year="2024">
+              <a class="wall_link" href="../images/placeholder/ph_story.jpg"
+                ><img
+                  src="../images/placeholder/ph_story.jpg"
+                  alt="Mark and Hya in 2024"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </li>
+            <li class="wall_item" data-year="2024">
+              <a class="wall_link" href="../images/placeholder/ph_travel.jpg"
+                ><img
+                  src="../images/placeholder/ph_travel.jpg"
+                  alt="Mark and Hya in 2024"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </li>
+            <li class="wall_item" data-year="2024">
+              <a
+                class="wall_link"
+                href="../images/placeholder/ph_wedding_day.jpg"
+                ><img
+                  src="../images/placeholder/ph_wedding_day.jpg"
+                  alt="Mark and Hya in 2024"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </li>
+            <li class="wall_item" data-year="2024">
+              <a class="wall_link" href="../images/placeholder/ph_rsvp.jpg"
+                ><img
+                  src="../images/placeholder/ph_rsvp.jpg"
+                  alt="Mark and Hya in 2024"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </li>
+            <li class="wall_item" data-year="2025">
+              <a class="wall_link" href="../images/placeholder/ph_gift.jpg"
+                ><img
+                  src="../images/placeholder/ph_gift.jpg"
+                  alt="Mark and Hya in 2025"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </li>
+            <li class="wall_item" data-year="2025">
+              <a class="wall_link" href="../images/placeholder/ph_bicol.jpg"
+                ><img
+                  src="../images/placeholder/ph_bicol.jpg"
+                  alt="Mark and Hya in 2025"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </li>
+            <li class="wall_item" data-year="2025">
+              <a class="wall_link" href="../images/placeholder/ph_album.jpg"
+                ><img
+                  src="../images/placeholder/ph_album.jpg"
+                  alt="Mark and Hya in 2025"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </li>
+            <li class="wall_item" data-year="2025">
+              <a class="wall_link" href="../images/placeholder/ph_faqs.jpg"
+                ><img
+                  src="../images/placeholder/ph_faqs.jpg"
+                  alt="Mark and Hya in 2025"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </li>
+            <li class="wall_item" data-year="2025">
+              <a class="wall_link" href="../images/placeholder/ph_story.jpg"
+                ><img
+                  src="../images/placeholder/ph_story.jpg"
+                  alt="Mark and Hya in 2025"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </li>
+            <li class="wall_item" data-year="2026">
+              <a class="wall_link" href="../images/placeholder/ph_gift.jpg"
+                ><img
+                  src="../images/placeholder/ph_gift.jpg"
+                  alt="Mark and Hya in 2026"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </li>
+            <li class="wall_item" data-year="2026">
+              <a class="wall_link" href="../images/placeholder/ph_travel.jpg"
+                ><img
+                  src="../images/placeholder/ph_travel.jpg"
+                  alt="Mark and Hya in 2026"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </li>
+            <li class="wall_item" data-year="2026">
+              <a class="wall_link" href="../images/placeholder/ph_rsvp.jpg"
+                ><img
+                  src="../images/placeholder/ph_rsvp.jpg"
+                  alt="Mark and Hya in 2026"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </li>
+          </ul>
+
+          <p class="wall_empty" id="wall-empty" hidden>Photos coming soon.</p>
+          <div class="wall_more">
+            <button type="button" class="btn btn-dark" id="wall-more" hidden>
+              Show more photos
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- THE WEDDING COLLECTION -->
+      <section
+        id="wedding-collection"
+        class="collection band-dark section--roomy"
+      >
+        <div class="container collection_inner">
+          <figure class="collection_photo">
+            <img
+              src="../images/placeholder/ph_wedding_day.jpg"
+              alt="Mark and Hya on their wedding day"
+              loading="lazy"
+            />
+          </figure>
+          <div class="collection_text">
+            <p class="collection_eyebrow">The Wedding Collection</p>
+            <h2 class="collection_title">The day we said ‘I Do’</h2>
+            <p class="collection_copy">
+              From the first look to the last dance, every moment is part of our
+              story.
+            </p>
+            <!-- COMING SOON. When the wedding photos are online, replace the <span> below with:
+                 <a href="PASTE-THE-ALBUM-LINK-HERE" target="_blank" rel="noopener" class="btn btn-light">View Wedding Photos</a> -->
+            <span class="btn btn-light is-disabled" aria-disabled="true"
+              >Coming soon</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- CLOSING LINE -->
+      <section class="album_closing band-light">
+        <div class="container">
+          <p>More memories, more chapters to come.</p>
+        </div>
+      </section>
     </main>
+
+    <!-- the photo viewer: it opens when someone taps a photo -->
+    <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+      <button type="button" class="lightbox_close" aria-label="Close">
+        &times;
+      </button>
+      <button
+        type="button"
+        class="lightbox_nav lightbox_prev"
+        aria-label="Previous photo"
+      >
+        &lsaquo;
+      </button>
+      <figure class="lightbox_figure">
+        <img class="lightbox_img" alt="" />
+      </figure>
+      <button
+        type="button"
+        class="lightbox_nav lightbox_next"
+        aria-label="Next photo"
+      >
+        &rsaquo;
+      </button>
+      <p class="lightbox_count" aria-live="polite"></p>
+    </dialog>
+
+    <footer class="footer">
+      <img src="../images/logo.png" alt="MH" class="footer_logo" />
+      <p class="footer_date">March 24, 2027 &bull; Iriga City, Camarines Sur</p>
+      <p class="footer_thanks">Thank you for being a part of our story</p>
+      <p class="footer_credit">Made with love by the groom &amp; bride</p>
+    </footer>
   </body>
 </html>
