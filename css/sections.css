@@ -1696,3 +1696,231 @@
     transform: none;
   }
 }
+
+/* =========================================================
+   GIFTS PAGE
+   (mobile-first; wider-screen rules live in responsive.css)
+   ========================================================= */
+
+/* a small outline heart:  <span class="heart" aria-hidden="true"></span>  (takes the text color) */
+.heart {
+  display: inline-block;
+  width: 1.1em;
+  height: 1em;
+  vertical-align: -0.12em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-9.6-9.4C.9 8 3 4.5 6.4 4.5c2 0 3.5 1 4.6 2.6l1 1.4 1-1.4c1.1-1.6 2.6-2.6 4.6-2.6 3.4 0 5.5 3.5 4 7.1C19.5 16.4 12 21 12 21z' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-9.6-9.4C.9 8 3 4.5 6.4 4.5c2 0 3.5 1 4.6 2.6l1 1.4 1-1.4c1.1-1.6 2.6-2.6 4.6-2.6 3.4 0 5.5 3.5 4 7.1C19.5 16.4 12 21 12 21z' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* INTRO */
+.gift_intro {
+  max-width: 46rem;
+  margin: 0 auto calc(var(--spacing-xl) * 1.5);
+  text-align: center;
+}
+.gift_intro_text {
+  font-family: var(--font-family-heading);
+  font-size: clamp(1.3rem, 3.2vw, 1.7rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.gift_intro_thanks {
+  margin-top: var(--spacing-md);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.2;
+}
+
+/* THE TWO PANELS */
+.gift_grid {
+  display: grid;
+  gap: var(--spacing-xl);
+  max-width: 72rem;
+  margin-inline: auto;
+}
+.gift_note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: calc(var(--spacing-xl) * 1.5) var(--spacing-lg);
+  text-align: center;
+  border: 1px solid var(--color-hover);
+  outline: 1px solid color-mix(in srgb, var(--color-hover) 50%, transparent);
+  outline-offset: -0.6rem;
+}
+.gift_note_title {
+  font-family: var(--font-family-text);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.gift_note_photo {
+  width: 100%;
+  max-width: 22rem;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--color-hover);
+}
+.gift_note_photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.gift_note_text {
+  font-family: var(--font-family-heading);
+  font-size: clamp(1.3rem, 3vw, 1.55rem);
+  line-height: 1.4;
+}
+.gift_note_text p + p {
+  margin-top: var(--spacing-md);
+}
+.gift_send {
+  padding: var(--spacing-xl) var(--spacing-lg);
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 18%, transparent);
+}
+
+/* PAYMENT CARDS */
+.pay_grid {
+  display: grid;
+  gap: var(--spacing-lg);
+}
+.pay_card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-lg) var(--spacing-md);
+  text-align: center;
+  background-color: color-mix(in srgb, var(--color-primary) 55%, white);
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 18%, transparent);
+}
+.pay_title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+/* grey box until your QR image exists, then the image covers it */
+.pay_qr {
+  position: relative;
+  width: min(100%, 11rem);
+  aspect-ratio: 1;
+  margin: var(--spacing-md) 0 var(--spacing-sm);
+  background-color: #dedede;
+  border: 1px solid var(--color-secondary);
+}
+.pay_qr::before {
+  content: "QR code here";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #555;
+}
+.pay_qr img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0.5rem;
+  object-fit: contain;
+  background-color: #fff;
+}
+.pay_scan {
+  margin-bottom: var(--spacing-md);
+  font-size: 0.9rem;
+}
+.pay_details {
+  width: 100%;
+  margin: 0 0 var(--spacing-lg);
+}
+.pay_details > div + div {
+  margin-top: 0.7rem;
+}
+.pay_details dt {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+.pay_details dd {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.pay_details .pay_number {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.pay_copy {
+  margin-top: auto; /* sits at the bottom, so both buttons line up */
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* NOTE ON GIFTING */
+.gift_notice {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  max-width: 72rem;
+  margin: var(--spacing-xl) auto 0;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 18%, transparent);
+  background-color: color-mix(in srgb, var(--color-primary) 55%, white);
+}
+.gift_notice_icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-weight: 500;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.gift_notice_title {
+  font-family: var(--font-family-text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.gift_notice p {
+  font-size: 0.95rem;
+}
+
+/* THANK YOU BOX (a navy rectangle inside the cream section, like the note card) */
+.gift_thanks {
+  max-width: 72rem;
+  margin: var(--spacing-xl) auto 0;
+  padding: calc(var(--spacing-xl) * 1.5) var(--spacing-lg);
+  text-align: center;
+  border: 1px solid var(--color-hover);
+  outline: 1px solid color-mix(in srgb, var(--color-hover) 50%, transparent);
+  outline-offset: -0.6rem;
+}
+.gift_thanks_title {
+  font-size: clamp(2.6rem, 8vw, 4rem);
+  line-height: 1.1;
+}
+.gift_thanks_text {
+  max-width: 34rem;
+  margin: var(--spacing-sm) auto var(--spacing-md);
+  font-family: var(--font-family-heading);
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}

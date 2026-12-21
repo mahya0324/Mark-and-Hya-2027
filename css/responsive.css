@@ -358,3 +358,24 @@ MEDIA QUERIES */
     flex: 0 0 9.5rem;
   }
 }
+
+/* =========================================================
+   GIFTS PAGE (wider screens)
+   ========================================================= */
+@media (min-width: 40em) {
+  /* bank and GCash side by side */
+  .pay_grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64em) {
+  /* the note on the left, the payment panel on the right, same height */
+  .gift_grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  }
+  .gift_note {
+    max-width: none;
+    margin-inline: 0;
+  }
+}

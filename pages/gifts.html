@@ -21,6 +21,7 @@
     />
 
     <script src="../js/script.js" defer></script>
+    <script src="../js/gifts.js" defer></script>
   </head>
 
   <body>
@@ -85,8 +86,147 @@
       </div>
     </section>
 
-    <main class="container">
-      <!-- Gifts content goes here -->
+    <main>
+      <!-- INTRO + GIFT PANELS -->
+      <section id="registry" class="gifts band-light section--roomy">
+        <div class="container">
+          <div class="gift_intro">
+            <p class="gift_intro_text">
+              Your presence at our wedding is already the greatest gift. If you
+              wish to give us something more, a cash gift would be a meaningful
+              way to help us begin our life together.
+            </p>
+            <p class="script-font gift_intro_thanks">
+              Thank you for being part of our story
+              <span class="heart" aria-hidden="true"></span>
+            </p>
+          </div>
+
+          <div class="gift_grid">
+            <aside class="gift_note band-dark">
+              <h2 class="gift_note_title">A Little Note</h2>
+              <figure class="gift_note_photo">
+                <img
+                  src="../images/placeholder/ph_gift.jpg"
+                  alt="Mark and Hya"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="gift_note_text">
+                <p>Your love and support mean the world to us.</p>
+                <p>Please know that a gift is entirely optional.</p>
+              </div>
+              <span class="heart" aria-hidden="true"></span>
+            </aside>
+
+            <div class="gift_send">
+              <h2 class="section_title section_title--tight">Send a Gift</h2>
+              <div
+                class="section_divider section_divider--dark"
+                aria-hidden="true"
+              >
+                <img src="../images/home/divider.png" alt="" />
+              </div>
+              <div class="pay_grid">
+                <article class="pay_card" data-copy-card>
+                  <h3 class="pay_title">Bank Transfer</h3>
+                  <!-- QR CODE: save your QR image as images/gifts/bank-qr.png and it replaces the grey box automatically -->
+                  <figure class="pay_qr">
+                    <img
+                      src="../images/gifts/bank-qr.png"
+                      alt="QR code for the bank transfer"
+                      onerror="this.remove()"
+                    />
+                  </figure>
+                  <p class="pay_scan">Scan with your banking app</p>
+                  <!-- TODO: replace the details below with the real ones (double-check every digit) -->
+                  <dl class="pay_details">
+                    <div>
+                      <dt>Bank</dt>
+                      <dd>Bank Name</dd>
+                    </div>
+                    <div>
+                      <dt>Account Name</dt>
+                      <dd>Mark &amp; Hya Wedding Fund</dd>
+                    </div>
+                    <div>
+                      <dt>Account Number</dt>
+                      <dd class="pay_number" data-copy-value>XXXX XXXX XXXX</dd>
+                    </div>
+                  </dl>
+                  <button
+                    type="button"
+                    class="btn btn-dark pay_copy"
+                    data-copy-button
+                    aria-live="polite"
+                  >
+                    Copy account number
+                  </button>
+                </article>
+                <article class="pay_card" data-copy-card>
+                  <h3 class="pay_title">GCash</h3>
+                  <!-- QR CODE: save your QR image as images/gifts/gcash-qr.png and it replaces the grey box automatically -->
+                  <figure class="pay_qr">
+                    <img
+                      src="../images/gifts/gcash-qr.png"
+                      alt="QR code for GCash"
+                      onerror="this.remove()"
+                    />
+                  </figure>
+                  <p class="pay_scan">Scan with GCash</p>
+                  <!-- TODO: replace the details below with the real ones (double-check every digit) -->
+                  <dl class="pay_details">
+                    <div>
+                      <dt>Account Name</dt>
+                      <dd>Mark &amp; Hya Wedding Fund</dd>
+                    </div>
+                    <div>
+                      <dt>Mobile Number</dt>
+                      <dd class="pay_number" data-copy-value>09XX XXX XXXX</dd>
+                    </div>
+                  </dl>
+                  <button
+                    type="button"
+                    class="btn btn-dark pay_copy"
+                    data-copy-button
+                    aria-live="polite"
+                  >
+                    Copy mobile number
+                  </button>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <aside class="gift_notice" role="note">
+            <span class="gift_notice_icon" aria-hidden="true">!</span>
+            <div>
+              <h2 class="gift_notice_title">A Note on Gifting</h2>
+              <p>
+                Please double-check the recipient name in your payment app
+                before confirming your transfer.
+              </p>
+            </div>
+          </aside>
+
+          <!-- THANK YOU: a navy box inside the same cream section -->
+          <div class="gift_thanks band-dark">
+            <p class="script-font gift_thanks_title">Thank You!</p>
+            <p class="gift_thanks_text">
+              We are so grateful for your love and generosity. We can’t wait to
+              celebrate with you.
+            </p>
+            <span class="heart" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="footer">
+      <img src="../images/logo.png" alt="MH" class="footer_logo" />
+      <p class="footer_date">March 24, 2027 &bull; Iriga City, Camarines Sur</p>
+      <p class="footer_thanks">Thank you for being a part of our story</p>
+      <p class="footer_credit">Made with love by the groom &amp; bride</p>
+    </footer>
   </body>
 </html>
