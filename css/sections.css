@@ -2509,7 +2509,7 @@ textarea.rsvp_input {
   margin-top: var(--spacing-lg);
   padding: var(--spacing-lg);
   border: 1px solid var(--color-hover);
-  outline: 1px solid color-mix(in srgb, var(--color-hover) 50%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--color-hover) 51%, transparent);
   outline-offset: -0.6rem;
 }
 .rsvp_help_title {
