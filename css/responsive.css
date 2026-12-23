@@ -406,3 +406,28 @@ MEDIA QUERIES */
     --wall-cols: 4;
   }
 }
+
+/* =========================================================
+   RSVP PAGE (wider screens)
+   ========================================================= */
+@media (min-width: 40em) {
+  /* the extra guests' name boxes sit two by two */
+  .rsvp_names {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rsvp_names .rsvp_field:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64em) {
+  /* intro and details on the left, the form on the right */
+  .rsvp_layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    grid-template-areas:
+      "intro form"
+      "info form";
+    grid-template-rows: auto 1fr; /* the details sit right under the intro, not pushed down by the tall form */
+    align-items: start;
+  }
+}

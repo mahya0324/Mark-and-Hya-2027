@@ -2199,3 +2199,330 @@
     transform: none;
   }
 }
+
+/* =========================================================
+   RSVP PAGE
+   (mobile-first; wider-screen rules live in responsive.css)
+   ========================================================= */
+.rsvp_layout {
+  display: grid;
+  gap: var(--spacing-xl);
+  grid-template-areas: "intro" "form" "info"; /* on phones the form comes right after the intro */
+  max-width: 72rem;
+  margin-inline: auto;
+}
+.rsvp_intro {
+  grid-area: intro;
+}
+.rsvp_form {
+  grid-area: form;
+}
+.rsvp_info {
+  grid-area: info;
+}
+
+/* INTRO */
+.rsvp_heading {
+  margin-bottom: var(--spacing-md);
+  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+.rsvp_intro p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+.rsvp_intro .rsvp_deadline {
+  margin-top: var(--spacing-md);
+  font-family: var(--font-family-heading);
+  font-size: 1.3rem;
+  font-style: italic;
+}
+
+/* THE FORM */
+.rsvp_form {
+  padding: var(--spacing-xl) var(--spacing-lg);
+  background-color: color-mix(in srgb, var(--color-primary) 55%, white);
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 18%, transparent);
+}
+.rsvp_title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.rsvp_banner {
+  margin: var(--spacing-md) 0 0;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--color-secondary);
+  background-color: var(--color-hover);
+}
+.rsvp_label {
+  display: block;
+  margin-top: var(--spacing-lg);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.rsvp_hint {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.rsvp_input {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+  color: var(--color-secondary);
+  background-color: #fff;
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 30%, transparent);
+  border-radius: 0;
+}
+textarea.rsvp_input {
+  resize: vertical;
+}
+.rsvp_input:focus-visible,
+.rsvp_link:focus-visible,
+.rsvp_check:has(input:focus-visible),
+.rsvp_option:has(input:focus-visible) {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+.rsvp_code_row {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: 0.5rem;
+}
+.rsvp_code_row .rsvp_input {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-top: 0;
+}
+.rsvp_code {
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.rsvp_form .btn {
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+}
+.rsvp_form .btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  pointer-events: none;
+}
+.rsvp_error,
+.rsvp_notice {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.rsvp_error {
+  color: #7a1f1f;
+  background-color: #f8e5e5;
+  border: 1px solid #d9a3a3;
+}
+.rsvp_notice {
+  background-color: color-mix(in srgb, var(--color-secondary) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 18%, transparent);
+}
+.rsvp_welcome {
+  margin-top: var(--spacing-md);
+  font-family: var(--font-family-heading);
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+.rsvp_link {
+  margin-top: 0.25rem;
+  padding: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  color: inherit;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+/* THE QUESTIONS */
+.rsvp_step {
+  min-width: 0;
+  margin: var(--spacing-xl) 0 0;
+  padding: 0;
+  border: 0;
+}
+.rsvp_legend {
+  display: block;
+  width: 100%;
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.rsvp_when {
+  margin-top: 0.25rem;
+  font-family: var(--font-family-heading);
+  font-size: 1.1rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+.rsvp_names,
+.rsvp_checks,
+.rsvp_options {
+  display: grid;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+.rsvp_field label {
+  display: block;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+.rsvp_check,
+.rsvp_option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  cursor: pointer;
+  background-color: #fff;
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 22%, transparent);
+}
+.rsvp_check:has(input:checked),
+.rsvp_option:has(input:checked) {
+  background-color: color-mix(in srgb, var(--color-secondary) 6%, white);
+  border-color: var(--color-secondary);
+}
+.rsvp_check input,
+.rsvp_option input {
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.15rem;
+  accent-color: var(--color-secondary);
+}
+.rsvp_option_text {
+  display: block;
+}
+.rsvp_option_label {
+  display: block;
+  font-weight: 500;
+}
+.rsvp_option_note {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  opacity: 0.8;
+}
+.rsvp_option.is-full {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.rsvp_submit {
+  display: block;
+  margin: var(--spacing-xl) auto 0;
+}
+.rsvp_trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* AFTER SENDING */
+.rsvp_done {
+  margin-top: var(--spacing-xl);
+  text-align: center;
+}
+.rsvp_done:focus {
+  outline: none;
+}
+.rsvp_done_title {
+  font-size: clamp(2.2rem, 7vw, 3.2rem);
+  line-height: 1.1;
+}
+.rsvp_done_list {
+  max-width: 26rem;
+  margin: var(--spacing-md) auto;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.rsvp_done_list li {
+  padding: 0.35rem 0;
+}
+.rsvp_edit {
+  display: block;
+  margin: var(--spacing-lg) auto 0;
+}
+
+/* EVENT DETAILS + NEED HELP */
+.rsvp_details {
+  padding: var(--spacing-lg);
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 18%, transparent);
+}
+.rsvp_details_title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.rsvp_event {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+.rsvp_event_icon {
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+}
+.rsvp_event h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.rsvp_event p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.rsvp_help {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-hover);
+  outline: 1px solid color-mix(in srgb, var(--color-hover) 50%, transparent);
+  outline-offset: -0.6rem;
+}
+.rsvp_help_title {
+  margin-bottom: var(--spacing-sm);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.rsvp_help p + p {
+  margin-top: 0.25rem;
+}
+.rsvp_help a {
+  color: inherit;
+  text-decoration: underline;
+}

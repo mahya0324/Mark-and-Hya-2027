@@ -85,8 +85,273 @@
       </div>
     </section>
 
-    <main class="container">
-      <!-- RSVP content goes here -->
+    <main>
+      <section id="rsvp" class="rsvp band-light section--roomy">
+        <div class="container">
+          <div class="rsvp_layout">
+            <!-- INTRO -->
+            <div class="rsvp_intro">
+              <h2 class="rsvp_heading">We can’t wait to celebrate with you!</h2>
+              <p>
+                Your response helps us finalize the details for our special day.
+                Please let us know if you’ll be joining us.
+              </p>
+              <!-- TODO: confirm the deadline. Also change it in your Sheet (Settings tab), that one is the date the form really closes -->
+              <p class="rsvp_deadline">
+                Kindly respond by <strong>February 15, 2027</strong>
+              </p>
+            </div>
+
+            <!-- THE FORM -->
+            <form class="rsvp_form" id="rsvp-form" novalidate>
+              <h2 class="rsvp_title">Your Response</h2>
+              <p class="rsvp_banner" id="rsvp-banner" hidden>
+                TEST MODE: nothing you send here is saved.
+              </p>
+
+              <!-- the invitation code -->
+              <div id="rsvp-code-step">
+                <label class="rsvp_label" for="rsvp-code"
+                  >Invitation code *</label
+                >
+                <p class="rsvp_hint">
+                  You will find it on your invitation, or in the message we sent
+                  you.
+                </p>
+                <div class="rsvp_code_row">
+                  <input
+                    class="rsvp_input rsvp_code"
+                    id="rsvp-code"
+                    name="code"
+                    type="text"
+                    maxlength="14"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    aria-describedby="rsvp-code-error"
+                  />
+                  <button type="button" class="btn btn-dark" id="rsvp-code-go">
+                    Continue
+                  </button>
+                </div>
+                <p
+                  class="rsvp_error"
+                  id="rsvp-code-error"
+                  role="alert"
+                  hidden
+                ></p>
+                <p class="rsvp_hint">
+                  No code? Please contact us (the numbers are under “Need
+                  help?”).
+                </p>
+              </div>
+
+              <p class="rsvp_notice" id="rsvp-not-open" hidden>
+                RSVP is not open yet. Please check back soon, or contact us.
+              </p>
+              <p class="rsvp_notice" id="rsvp-closed" hidden>
+                <strong>RSVPs are now closed.</strong> If you still need to
+                reach us, please contact us (the numbers are under “Need
+                help?”).
+              </p>
+
+              <!-- the questions, one after the other -->
+              <div id="rsvp-main" hidden>
+                <p class="rsvp_welcome" id="rsvp-welcome"></p>
+                <button type="button" class="rsvp_link" id="rsvp-change-code">
+                  Use a different code
+                </button>
+
+                <fieldset class="rsvp_step" id="rsvp-step-names">
+                  <legend class="rsvp_legend">Who is in your party? *</legend>
+                  <p class="rsvp_hint" id="rsvp-names-hint"></p>
+                  <div class="rsvp_names" id="rsvp-names-box"></div>
+                </fieldset>
+
+                <fieldset class="rsvp_step" id="rsvp-step-ceremony" hidden>
+                  <legend class="rsvp_legend">
+                    Who will attend the ceremony?
+                  </legend>
+                  <!-- TODO: the church name -->
+                  <p class="rsvp_when">2:00 PM &bull; Ceremony Venue Name</p>
+                  <p class="rsvp_hint">
+                    Tick everyone who will be there. If none of you can make it,
+                    leave them all unticked.
+                  </p>
+                  <div class="rsvp_checks" id="rsvp-checks-ceremony"></div>
+                  <p class="rsvp_notice" id="rsvp-decline-note" hidden>
+                    We’ll miss you! Just add your contact number below and send
+                    your reply, so we know.
+                  </p>
+                </fieldset>
+
+                <fieldset class="rsvp_step" id="rsvp-step-reception" hidden>
+                  <legend class="rsvp_legend">
+                    Who will stay for the reception?
+                  </legend>
+                  <!-- TODO: the resort name -->
+                  <p class="rsvp_when">6:00 PM &bull; Reception Venue Name</p>
+                  <div class="rsvp_checks" id="rsvp-checks-reception"></div>
+                </fieldset>
+
+                <fieldset class="rsvp_step" id="rsvp-step-overnight" hidden>
+                  <legend class="rsvp_legend">
+                    Who will stay overnight at the resort?
+                  </legend>
+                  <p class="rsvp_hint">
+                    Staying overnight also means you’re welcome to join our
+                    Beach Day the next morning.
+                  </p>
+                  <div class="rsvp_checks" id="rsvp-checks-overnight"></div>
+                </fieldset>
+
+                <fieldset class="rsvp_step" id="rsvp-step-stay" hidden>
+                  <legend class="rsvp_legend">
+                    Where will your group stay? *
+                  </legend>
+                  <p class="rsvp_hint">
+                    Please choose one for your whole group. The options and
+                    notes come from our list, so they stay up to date.
+                  </p>
+                  <div class="rsvp_options" id="rsvp-stay-options"></div>
+                  <label class="rsvp_label" for="rsvp-stay-note"
+                    >Anything about your stay? (optional)</label
+                  >
+                  <textarea
+                    class="rsvp_input"
+                    id="rsvp-stay-note"
+                    rows="2"
+                    maxlength="500"
+                    placeholder="For example: two of us need a separate room."
+                  ></textarea>
+                </fieldset>
+
+                <div class="rsvp_step" id="rsvp-step-contact" hidden>
+                  <label class="rsvp_label" for="rsvp-phone"
+                    >Contact number *</label
+                  >
+                  <input
+                    class="rsvp_input"
+                    id="rsvp-phone"
+                    type="tel"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    placeholder="e.g. 0917 123 4567"
+                  />
+
+                  <label class="rsvp_label" for="rsvp-message"
+                    >Message for the couple (optional)</label
+                  >
+                  <textarea
+                    class="rsvp_input"
+                    id="rsvp-message"
+                    rows="3"
+                    maxlength="500"
+                    placeholder="Share your wishes and advice with us!"
+                  ></textarea>
+
+                  <!-- a hidden trap for robots, leave it as it is -->
+                  <div class="rsvp_trap" aria-hidden="true">
+                    <label
+                      >Leave this empty
+                      <input
+                        type="text"
+                        id="rsvp-website"
+                        name="website"
+                        tabindex="-1"
+                        autocomplete="off"
+                    /></label>
+                  </div>
+
+                  <p
+                    class="rsvp_error"
+                    id="rsvp-submit-error"
+                    role="alert"
+                    hidden
+                  ></p>
+                  <button
+                    type="submit"
+                    class="btn btn-dark rsvp_submit"
+                    id="rsvp-submit"
+                  >
+                    Send my reply
+                  </button>
+                </div>
+              </div>
+
+              <!-- after sending -->
+              <div class="rsvp_done" id="rsvp-done" tabindex="-1" hidden>
+                <p class="script-font rsvp_done_title" id="rsvp-done-title">
+                  Thank you!
+                </p>
+                <p id="rsvp-done-text"></p>
+                <ul class="rsvp_done_list" id="rsvp-done-list"></ul>
+                <span class="heart" aria-hidden="true"></span>
+                <button
+                  type="button"
+                  class="btn btn-dark rsvp_edit"
+                  id="rsvp-done-edit"
+                  hidden
+                >
+                  Change my reply
+                </button>
+              </div>
+            </form>
+
+            <!-- EVENT DETAILS + HELP -->
+            <div class="rsvp_info">
+              <div class="rsvp_details">
+                <h2 class="rsvp_details_title">Event Details</h2>
+                <div class="rsvp_event">
+                  <img
+                    src="../images/icons/inc.png"
+                    alt=""
+                    class="rsvp_event_icon icon-blend"
+                  />
+                  <div>
+                    <h3>Ceremony</h3>
+                    <!-- TODO: the church name and address -->
+                    <p>Ceremony Venue Name</p>
+                    <p>Iriga City, Camarines Sur</p>
+                    <p>2:00 PM</p>
+                  </div>
+                </div>
+                <div class="rsvp_event">
+                  <img
+                    src="../images/icons/dinner.png"
+                    alt=""
+                    class="rsvp_event_icon icon-blend"
+                  />
+                  <div>
+                    <h3>Reception</h3>
+                    <!-- TODO: the resort name and address -->
+                    <p>Reception Venue Name</p>
+                    <p>Iriga City, Camarines Sur</p>
+                    <p>6:00 PM</p>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="rsvp_help band-dark">
+                <h2 class="rsvp_help_title">Need help?</h2>
+                <p>
+                  If you have any questions, please feel free to contact us.
+                </p>
+                <!-- TODO: put the real numbers (they are public on the website) -->
+                <p><a href="tel:+639170000000">Mark: 0917 000 0000</a></p>
+                <p><a href="tel:+639180000000">Hya: 0918 000 0000</a></p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="footer">
+      <img src="../images/logo.png" alt="MH" class="footer_logo" />
+      <p class="footer_date">March 24, 2027 &bull; Iriga City, Camarines Sur</p>
+      <p class="footer_thanks">Thank you for being a part of our story</p>
+      <p class="footer_credit">Made with love by the groom &amp; bride</p>
+    </footer>
   </body>
 </html>
